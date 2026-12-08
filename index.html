@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remidial PSAS Bahasa Jawa Kelas 4 - SD Negeri Minomartani 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --quiz-font-size: 1.15rem;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 50%, #fce7f3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Proteksi anti-select pada halaman siswa, tetapi bebas seleksi pada panel admin */
+    .student-protected {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .admin-selectable, .admin-selectable * {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .quiz-text {
+      font-size: var(--quiz-font-size);
+      line-height: 1.65;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes popCelebration {
+      0% { transform: scale(0.5) rotate(-6deg); opacity: 0; }
+      60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      80% { transform: scale(0.97) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-bounce-in {
+      animation: bounceIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-celebration {
+      animation: popCelebration 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 65;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    .animate-bounce-in {
+      animation: bounceIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .btn-kids {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-kids:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fbbf24;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased student-protected">
+
+  <!-- Audio Backsound Lokal -->
+  <audio id="bgMusic" src="backsound_odb.mp3" loop preload="auto"></audio>
+
+  <!-- Dekorasi Vektor Latar Belakang Bernuansa Budaya Jawa Ceria -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+    <svg class="absolute top-6 left-6 w-24 h-24 text-amber-400 animate-float" viewBox="0 0 100 100" fill="currentColor">
+      <polygon points="50,5 63,35 95,38 71,59 78,91 50,74 22,91 29,59 5,38 37,35"/>
+    </svg>
+    <svg class="absolute bottom-10 right-8 w-32 h-32 text-sky-300 animate-float" style="animation-delay:1.5s" viewBox="0 0 120 120" fill="currentColor">
+      <circle cx="60" cy="60" r="45"/>
+      <circle cx="60" cy="60" r="22" fill="#fef9c3"/>
+    </svg>
+    <svg class="absolute top-1/3 right-12 w-20 h-20 text-pink-300 animate-float" style="animation-delay:0.8s" viewBox="0 0 100 100" fill="currentColor">
+      <rect x="18" y="18" width="64" height="64" rx="18" transform="rotate(15 50 50)"/>
+    </svg>
+  </div>
+
+  <!-- Toast / Message Box -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-11/12">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-3 text-sm md:text-base font-bold">
+      <span id="toastIcon" class="text-xl">💡</span>
+      <span id="toastText">Pesan informasi</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HALAMAN LOGIN SISWA                                                -->
+  <!-- ===================================================================== -->
+  <section id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white/95 backdrop-blur-md w-full max-w-xl rounded-3xl shadow-2xl border-4 border-amber-400 p-6 sm:p-8 animate-bounce-in">
+      
+      <div class="text-center mb-6">
+        <!-- Trigger Rahasia Panel Admin/Guru: Klik 5x pada tombol ini -->
+        <button type="button" id="secretAdminTrigger" title="SD Negeri Minomartani 6" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide mb-3 cursor-pointer transition-colors">
+          <span>🏫</span>
+          <span>SD NEGERI MINOMARTANI 6</span>
+        </button>
+
+        <!-- Ilustrasi Vektor Maskot Anak Berblangkon Ceria -->
+        <div class="flex justify-center my-2">
+          <svg class="w-28 h-28 sm:w-32 sm:h-32 animate-float" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" fill="#FEF3C7" stroke="#F59E0B" stroke-width="6"/>
+            <!-- Baju Surjan Lurik -->
+            <path d="M52 162C52 135 72 124 100 124C128 124 148 135 148 162" fill="#0284C7" stroke="#0369A1" stroke-width="4"/>
+            <line x1="75" y1="128" x2="75" y2="162" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="100" y1="124" x2="100" y2="162" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="125" y1="128" x2="125" y2="162" stroke="#38BDF8" stroke-width="3"/>
+            <!-- Wajah -->
+            <circle cx="100" cy="88" r="36" fill="#FDE68A" stroke="#92400E" stroke-width="4"/>
+            <!-- Blangkon Jawa -->
+            <path d="M62 76C62 50 78 38 100 38C122 38 138 50 138 76C124 68 112 66 100 66C88 66 76 68 62 76Z" fill="#78350F" stroke="#451A03" stroke-width="3.5"/>
+            <path d="M64 72C78 65 122 65 136 72" stroke="#FBBF24" stroke-width="3" stroke-dasharray="5 4"/>
+            <circle cx="138" cy="68" r="10" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+            <!-- Mata & Senyum -->
+            <circle cx="87" cy="88" r="4.5" fill="#1E293B"/>
+            <circle cx="113" cy="88" r="4.5" fill="#1E293B"/>
+            <circle cx="78" cy="97" r="5" fill="#FCA5A5" opacity="0.75"/>
+            <circle cx="122" cy="97" r="5" fill="#FCA5A5" opacity="0.75"/>
+            <path d="M88 100C92 108 108 108 112 100" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+            <!-- Ornamen Aksara / Bintang -->
+            <circle cx="36" cy="56" r="16" fill="#F43F5E"/>
+            <text x="36" y="62" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="16">ꦲ</text>
+            <circle cx="164" cy="56" r="16" fill="#10B981"/>
+            <text x="164" y="62" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="16">ꦤ</text>
+          </svg>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-bold text-amber-800 leading-tight">
+          Remidial PSAS Bahasa Jawa
+        </h1>
+        <p class="text-base sm:text-lg font-extrabold text-sky-700 mt-1">
+          Kelas IV (Empat) • SD Negeri Minomartani 6
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Target Nilai Kelulusan: <span class="font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-lg">90</span> • Wacanen pitakon kanthi tliti!
+        </p>
+      </div>
+
+      <!-- Form Login Siswa -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="studentName" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+            ✏️ Jeneng Lengkap Siswa (Nama Lengkap)
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            required
+            placeholder="Ketik jeneng lengkapmu ing kene..."
+            class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-100 outline-none text-base font-bold text-slate-800 bg-amber-50/40"
+          />
+        </div>
+
+        <div>
+          <label for="studentAbsen" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+            🔢 Nomer Absen
+          </label>
+          <input
+            type="number"
+            id="studentAbsen"
+            min="1"
+            max="58"
+            required
+            placeholder="Tuladha: 12 (1 - 27)"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-base font-bold text-slate-800 bg-sky-50/40"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full btn-kids bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-display text-lg sm:text-xl py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer mt-2"
+        >
+          <span>🚀 WIWITI REMIDIAL SAIKI</span>
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-center text-xs text-slate-500">
+        <span>🎵 Backsound: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">backsound_odb.mp3</code></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HALAMAN UTAMA PENGERJAAN SISWA                                     -->
+  <!-- ===================================================================== -->
+  <section id="examScreen" class="hidden relative z-10 min-h-screen flex flex-col">
+    
+    <header class="bg-white/95 backdrop-blur border-b-4 border-amber-300 px-3 sm:px-6 py-2.5 shadow-sm sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-display font-bold flex items-center justify-center text-lg shadow">
+            <span id="headerAvatar">A</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="headerName" class="font-extrabold text-slate-800 text-sm sm:text-base truncate max-w-[140px] sm:max-w-[240px]">Siswa</span>
+              <span id="headerAbsen" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-2 py-0.5 rounded-full">Absen -</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-slate-500 font-bold">
+              <span id="headerUserId">ID: -</span>
+              <span>•</span>
+              <span id="headerAttempt" class="text-sky-700">Percobaan ke-1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200" title="Gedhekake / Cilikake Huruf Soal">
+            <button type="button" onclick="changeFontSize(-0.12)" class="px-2 py-1 rounded-lg hover:bg-white font-extrabold text-xs sm:text-sm text-slate-700 cursor-pointer">A-</button>
+            <button type="button" onclick="resetFontSize()" class="px-2 py-1 rounded-lg hover:bg-white font-extrabold text-xs sm:text-sm text-amber-700 cursor-pointer">A</button>
+            <button type="button" onclick="changeFontSize(0.12)" class="px-2 py-1 rounded-lg hover:bg-white font-extrabold text-xs sm:text-sm text-slate-700 cursor-pointer">A+</button>
+          </div>
+
+          <button type="button" onclick="speakEncouragement()" title="Swara Penyemangat" class="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-sm cursor-pointer">
+            🗣️
+          </button>
+
+          <button type="button" id="toggleMusicBtn" onclick="toggleMusic()" title="Uripake/Pateni Backsound" class="p-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-sm cursor-pointer">
+            🎵
+          </button>
+
+          <button type="button" id="toggleNavBtn" onclick="toggleNavDrawer()" class="px-2.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+            <span>🔢</span>
+            <span class="hidden sm:inline">Nomer Soal</span>
+            <span id="answeredCounter" class="bg-indigo-600 text-white px-1.5 py-0.2 rounded-md text-xs">0/30</span>
+          </button>
+
+          <button type="button" onclick="requestAppFullscreen()" title="Layar Kebak" class="p-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-sm cursor-pointer">
+            ⛶
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto mt-2">
+        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-500 h-full transition-all duration-300" style="width: 3.33%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel Navigasi Nomer Soal -->
+    <div id="navDrawer" class="hidden bg-white/95 backdrop-blur-md border-b-4 border-indigo-200 shadow-lg px-4 py-3 z-20">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs sm:text-sm font-extrabold text-indigo-900">🗺️ Navigasi Nomer Soal (Klik nomer kanggo pindhah)</span>
+          <button type="button" onclick="toggleNavDrawer()" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div id="navGrid" class="grid grid-cols-10 sm:grid-cols-15 gap-1.5"></div>
+        <div class="flex items-center gap-4 mt-2.5 text-[11px] font-bold text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Aktif</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> Wis dijawab</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Durung dijawab</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Area Konten Soal -->
+    <main class="flex-1 flex flex-col justify-between max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
+      <div id="questionCard" class="bg-white/95 backdrop-blur rounded-3xl shadow-xl border-4 border-amber-300 p-5 sm:p-8 flex-1 flex flex-col justify-between animate-bounce-in">
+        
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-dashed border-slate-200">
+            <div class="flex items-center gap-2.5">
+              <span id="qNumberBadge" class="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-display font-bold text-lg sm:text-xl px-4 py-1 rounded-2xl shadow">
+                Soal No. 1
+              </span>
+              <span id="qTypeBadge" class="bg-sky-100 text-sky-900 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-xl border border-sky-300">
+                Pilihan Ganda
+              </span>
+            </div>
+            <span class="text-xs font-bold text-slate-400">Remidial PSAS Bahasa Jawa • SD Negeri Minomartani 6</span>
+          </div>
+
+          <div id="questionLayout" class="grid grid-cols-1 gap-6 items-start">
+            
+            <!-- Kontainer Gambar Stimulus (Memuat gambar PNG lokal jika ada, atau SVG otomatis) -->
+            <div id="imageStimulusWrapper" class="hidden w-full flex justify-center items-center bg-amber-50/50 rounded-2xl border-2 border-amber-200 p-3 sm:p-4 shadow-inner">
+              <img
+                id="stimulusImage"
+                src=""
+                alt="Gambar Ilustrasi Soal"
+                class="w-full max-h-[420px] object-contain rounded-xl"
+              />
+              <div id="stimulusSvgFallback" class="hidden w-full flex justify-center items-center"></div>
+            </div>
+
+            <!-- Kolom Teks & Jawaban -->
+            <div id="questionBodyCol" class="space-y-4">
+              <div id="stimulusText" class="quiz-text text-slate-700 font-semibold bg-amber-50/80 p-4 rounded-2xl border-l-4 border-amber-400"></div>
+              <div id="questionText" class="quiz-text font-extrabold text-slate-900"></div>
+              <div id="optionsContainer" class="pt-2 space-y-3"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t-2 border-slate-100 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prevBtn"
+            onclick="navigateQuestion(-1)"
+            class="btn-kids bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold px-5 py-3 rounded-2xl text-base sm:text-lg disabled:opacity-40 cursor-pointer"
+          >
+            ⬅️ Sadurunge
+          </button>
+
+          <div class="text-xs sm:text-sm font-extrabold text-slate-500 text-center">
+            Soal <span id="footerCurrentNum">1</span> saka <span id="footerTotalNum">30</span>
+          </div>
+
+          <button
+            type="button"
+            id="nextBtn"
+            onclick="navigateQuestion(1)"
+            class="btn-kids bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg cursor-pointer"
+          >
+            Sabanjure ➡️
+          </button>
+
+          <button
+            type="button"
+            id="finishBtn"
+            onclick="confirmFinishExam()"
+            class="hidden btn-kids bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg cursor-pointer"
+          >
+            🏁 Rampung & Deleng Nilai
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MODAL KONFIRMASI SELESAI UJIAN                                     -->
+  <!-- ===================================================================== -->
+  <div id="finishModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-md w-full p-6 text-center shadow-2xl animate-bounce-in">
+      <div class="text-5xl mb-3">🎯</div>
+      <h3 class="text-2xl font-display font-bold text-slate-800 mb-2">Kumpulake Wangsulan?</h3>
+      <p id="finishModalSummary" class="text-slate-600 font-semibold text-sm sm:text-base mb-6">
+        Kowe wis mangsuli 30 saka 30 soal.
+      </p>
+      <div class="flex gap-3 justify-center">
+        <button type="button" onclick="closeFinishModal()" class="btn-kids bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl cursor-pointer">
+          Priksa Maneh
+        </button>
+        <button type="button" onclick="submitExam()" class="btn-kids bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl cursor-pointer">
+          Ya, Kumpulake! 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3B. POP-UP PERAYAAN SISWA LULUS KKM (TIDAK PERLU REMIDIAL)            -->
+  <!-- ===================================================================== -->
+  <div id="kkmPassedModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-hidden">
+    <div id="confettiContainer" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <div class="relative z-10 bg-gradient-to-b from-amber-50 via-white to-emerald-50 rounded-3xl border-4 border-amber-400 max-w-lg w-full p-6 sm:p-8 text-center shadow-2xl animate-celebration">
+      
+      <!-- Lencana Juara / Piala Berkilau -->
+      <div class="mx-auto w-28 h-28 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-300 to-orange-400 flex items-center justify-center shadow-xl pulse-gold mb-4 border-4 border-white">
+        <span class="text-6xl animate-bounce">🏆</span>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wide mb-2">
+        <span>✨</span>
+        <span>SELAMAT! LULUS KKM</span>
+        <span>✨</span>
+      </div>
+
+      <h3 class="text-2xl sm:text-3xl font-display font-bold text-amber-800 leading-tight mt-1">
+        Sugeng, <span id="kkmStudentName" class="text-emerald-600 underline decoration-amber-400">Siswa</span>!
+      </h3>
+      <p class="text-xs sm:text-sm font-extrabold text-sky-700 mt-1">
+        Nomer Absen: <span id="kkmStudentAbsen">-</span> • Kelas IV SD Negeri Minomartani 6
+      </p>
+
+      <div class="my-5 bg-white/90 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-inner space-y-2">
+        <div class="text-2xl">🎉🎊🥳🌟</div>
+        <p class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+          Selamat! Kowe wis <span class="text-emerald-600">LULUS KKM</span> ing PSAS Bahasa Jawa lan <span class="text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg">ORA PERLU REMIDIAL</span>!
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+          Tetep sregep sinau, njaga prestasi, lan dadi tuladha kang becik kanggo kanca-kancane ya!
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeKkmPassedModal()"
+        class="w-full btn-kids bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-display font-bold text-lg py-3.5 rounded-2xl cursor-pointer"
+      >
+        🙌 Matur Nuwun & Kembali
+      </button>
+    </div>
+  </div>
+          <div class="h-12 w-0.5 bg-slate-200 hidden sm:block"></div>
+          <div class="text-left space-y-1 text-sm font-bold">
+            <div class="text-emerald-600">✅ Bener: <span id="resultCorrectCount">0</span> saka 30 soal</div>
+            <div class="text-rose-600">❌ Salah: <span id="resultWrongCount">0</span> soal</div>
+            <div class="text-indigo-600">🎯 Target Lulus: 90</div>
+            <div class="text-slate-500">🔄 Percobaan kaping-<span id="resultAttemptCount">1</span></div>
+          </div>
+        </div>
+
+        <div id="passedActions" class="hidden flex flex-wrap justify-center gap-3 mt-2">
+          <button type="button" onclick="downloadCertificate()" class="btn-kids bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+            <span>🎓 Undhuh Sertifikat Lulus</span>
+          </button>
+          <button type="button" onclick="retryExam()" class="btn-kids bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+            <span>🔄 Latihan Maneh</span>
+          </button>
+        </div>
+
+        <div id="failedActions" class="hidden flex flex-wrap justify-center gap-3 mt-2">
+          <button type="button" onclick="retryExam()" class="btn-kids bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-display font-bold px-7 py-4 rounded-2xl text-lg flex items-center gap-2 cursor-pointer">
+            <span>💪 Wajib Mbaleni Saiki (Target 90)</span>
+          </button>
+        </div>
+      </div>
+
+      <canvas id="certCanvas" width="1200" height="850" class="hidden"></canvas>
+
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-indigo-200 p-6 sm:p-8">
+        <h3 class="text-xl sm:text-2xl font-display font-bold text-indigo-900 mb-4 flex items-center gap-2">
+          <span>📋</span>
+          <span>Rincian Nomer Soal & Pituduh Dandan (Perbaikan)</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <div class="font-extrabold text-emerald-800 text-sm mb-2">✅ Nomer Soal kang Bener:</div>
+            <div id="correctNumbersList" class="flex flex-wrap gap-1.5 text-xs font-extrabold"></div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+            <div class="font-extrabold text-rose-800 text-sm mb-2">❌ Nomer Soal kang Salah:</div>
+            <div id="wrongNumbersList" class="flex flex-wrap gap-1.5 text-xs font-extrabold"></div>
+          </div>
+        </div>
+
+        <div id="hintsSection">
+          <h4 class="font-extrabold text-slate-800 text-base sm:text-lg mb-3">
+            💡 Pituduh kanggo Mangsuli Maneh (Tanpa Kunci Jawaban):
+          </h4>
+          <div id="hintsContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PANEL GURU / ADMIN TERSEMBUNYI (KLIK KANAN & COPAS AKTIF DI SINI)   -->
+  <!-- ===================================================================== -->
+  <section id="adminModal" class="admin-selectable fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white rounded-3xl border-4 border-slate-700 max-w-6xl mx-auto p-5 sm:p-8 shadow-2xl my-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-200">
+        <div>
+          <span class="bg-slate-800 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">PANEL GURU & ADMIN (KLIK KANAN & COPAS AKTIF)</span>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+            Monitoring Progres Siswa, Kode Gambar ChatGPT & Spreadsheet
+          </h2>
+        </div>
+        <button type="button" onclick="closeAdminPanel()" class="btn-kids bg-rose-500 hover:bg-rose-600 text-white font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">
+          ✕ Tutup Panel
+        </button>
+      </div>
+
+      <!-- Koneksi Google Spreadsheet -->
+      <div class="mt-5 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="font-extrabold text-sky-900 text-sm sm:text-base">🔗 Koneksi Otomatis ke Google Spreadsheet</h3>
+          <span id="sheetStatusBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Terhubung ke Spreadsheet</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="url"
+            id="spreadsheetUrlInput"
+            placeholder="https://script.google.com/macros/s/AKfycbx.../exec"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-sky-300 text-xs sm:text-sm font-semibold bg-white"
+          />
+          <button type="button" onclick="saveSpreadsheetUrl()" class="btn-kids bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+            💾 Simpan URL
+          </button>
+          <button type="button" onclick="showAppsScriptGuide()" class="btn-kids bg-slate-700 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+            📜 Kode Apps Script
+          </button>
+        </div>
+
+        <div id="appsScriptGuideBox" class="hidden mt-4 bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs font-mono overflow-x-auto">
+          <div class="text-amber-300 font-sans font-bold mb-2">Salin kode Code.gs berikut ke Google Apps Script:</div>
+<pre>function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetLog = ss.getSheetByName("Log_Remidial_BJawa") || ss.insertSheet("Log_Remidial_BJawa");
+  if (sheetLog.getLastRow() === 0) {
+    sheetLog.appendRow(["Waktu", "ID_Pengguna", "Nama_Siswa", "No_Absen", "Percobaan_Ke", "Aktivitas", "Nilai", "Status", "Benar", "Salah", "No_Benar", "No_Salah", "Jawaban_Detail"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheetLog.appendRow([data.timestamp, data.userId, data.studentName, data.studentAbsen, data.attemptNumber, data.eventType, data.score, data.status, data.correctCount, data.wrongCount, data.correctNumbers, data.wrongNumbers, data.answersDetail]);
+  return ContentService.createTextOutput(JSON.stringify({ result: "success" })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+
+      <!-- KODE GAMBAR & PROMPT CHATGPT UNTUK PEMBARUAN GAMBAR -->
+      <div class="mt-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h3 class="font-extrabold text-amber-900 text-sm sm:text-base">🖼️ Kode Gambar SVG & Prompt ChatGPT (Siap Copas / Klik Kanan)</h3>
+            <p class="text-xs text-slate-600">Salin kode SVG atau prompt di bawah ini ke ChatGPT untuk membuat versi gambar PNG baru, lalu simpan sesuai <strong>Nama File</strong> di folder yang sama dengan <code class="bg-white px-1 rounded">index.html</code>.</p>
+          </div>
+          <button type="button" onclick="copyAllImageCodes()" class="btn-kids bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
+            📋 Salin Semua Kode Gambar
+          </button>
+        </div>
+
+        <div id="adminImageCodesContainer" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[360px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Tabel Log Monitoring Siswa -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-sm font-extrabold text-slate-700">
+          Total Log Aktivitas Siswa: <span id="adminTotalLogs" class="text-sky-600">0</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportLogsToCSV()" class="btn-kids bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+            📥 Download CSV / Excel
+          </button>
+          <button type="button" onclick="syncAllPendingLogs()" class="btn-kids bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+            ☁️ Kirim Ulang ke Spreadsheet
+          </button>
+          <button type="button" onclick="clearAdminLogs()" class="btn-kids bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+            🗑️ Reset Log Lokal
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto border-2 border-slate-200 rounded-2xl max-h-[320px]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-extrabold sticky top-0">
+            <tr>
+              <th class="p-3 border-b">Waktu</th>
+              <th class="p-3 border-b">ID Pengguna</th>
+              <th class="p-3 border-b">Nama & Absen</th>
+              <th class="p-3 border-b">Percobaan</th>
+              <th class="p-3 border-b">Aktivitas</th>
+              <th class="p-3 border-b">Nilai</th>
+              <th class="p-3 border-b">Status</th>
+              <th class="p-3 border-b">Rincian Benar / Salah</th>
+            </tr>
+          </thead>
+          <tbody id="adminLogsTableBody" class="divide-y divide-slate-100 font-semibold text-slate-700"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: BANK SOAL REMIDIAL PSAS BAHASA JAWA KELAS 4               -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * BANK SOAL REMIDIAL PSAS BAHASA JAWA KELAS 4 (30 SOAL)
+     * - Soal disusun ulang dengan konteks baru namun mempertahankan 100% esensi indikator naskah asli:
+     *   1-6   : Tembung wilangan saperangan
+     *   7-9   : Wacan (ukara baku, isi wacan, tegese tembung)
+     *   10-15 : Pagelaran wayang kulit & pirantine
+     *   16-19 : Ricikan gamelan, wujud, cara ngunekake, lan basa krama
+     *   20-25 : Jinis pakaryan / panggawean lan jejibahane
+     *   26-30 : Uraian (wilangan saperangan, piranti wayang, ricikan gamelan, cara nabuh, tabel pakaryan)
+     */
+    const QUESTIONS_BANK = [
+      {
+        number: 1,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Gatekna pratelan ing ngisor iki!",
+        question: "Tembung kang lumrah digunakake kanggo ngitung saperanganing wit-witan, barang, panganan, utawa kewan kanthi nduweni teges mung siji diarani ....",
+        options: [
+          { id: "A", text: "tembung wilangan saperangan", isCorrect: true },
+          { id: "B", text: "tembung wilangan babon", isCorrect: false },
+          { id: "C", text: "tembung wilangan susun", isCorrect: false },
+          { id: "D", text: "tembung wilangan pecahan", isCorrect: false }
+        ],
+        hint: "Tembung wilangan kang mratelakake peranganing barang utawa tanduran (kaya ta saunting, salirang, sawuli) diarani tembung wilangan saperangan."
+      },
+      {
+        number: 2,
+        type: "PG",
+        imageFile: "soal_2_kangkung_saunting.png",
+        promptChatGPT: "Ilustrasi kartun edukasi anak SD dengan latar belakang putih bersih: seikat sayur kangkung hijau segar yang diikat rapi dengan tali di bagian batangnya (kangkung saunting).",
+        stimulus: "Gatekna gambar sayur kang ditaleni ing ngisor iki!",
+        question: "Tembung wilangan saperangan kang trep kanggo gambar kangkung kasebut yaiku ....",
+        options: [
+          { id: "A", text: "Kangkung saunting", isCorrect: true },
+          { id: "B", text: "Kangkung sauler", isCorrect: false },
+          { id: "C", text: "Kangkung sawuli", isCorrect: false },
+          { id: "D", text: "Kangkung sarempang", isCorrect: false }
+        ],
+        hint: "Sayuran godhong kang ditaleni dadi siji (kaya bayem utawa kangkung) diwilang nganggo tembung 'saunting'."
+      },
+      {
+        number: 3,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Wacanen kanthi setiti ukara-ukara ing ngisor iki!",
+        question: "Ukara ing ngisor iki kang migunakake tembung wilangan saperangan kanthi trep yaiku ....",
+        options: [
+          { id: "A", text: "Bapak mundhut klapa sajanjang ing pasar.", isCorrect: true },
+          { id: "B", text: "Rani nyirami kembang mawar ing ngarep omah.", isCorrect: false },
+          { id: "C", text: "Simbah lagi maos koran ing teras.", isCorrect: false },
+          { id: "D", text: "Adhik dolanan bal-balan karo kancane.", isCorrect: false }
+        ],
+        hint: "Golekana ukara kang ana tembung wilangan saperangan (kayata sajanjang, salirang, saunting, utawa sasunduk)."
+      },
+      {
+        number: 4,
+        type: "PG",
+        imageFile: null,
+        stimulus: `Gatekna tabel pasangan jeneng barang lan tembung wilangan saperangan iki!
+        <table class="w-full mt-2 border-collapse border border-amber-300 bg-white text-sm">
+          <thead class="bg-amber-200 font-extrabold">
+            <tr><th class="border border-amber-300 p-2">No</th><th class="border border-amber-300 p-2">Jeneng Barang</th><th class="border border-amber-300 p-2">Tembung Wilangan Saperangan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="border border-amber-300 p-2 text-center">1</td><td class="border border-amber-300 p-2">Gula jawa</td><td class="border border-amber-300 p-2">satangkep</td></tr>
+            <tr><td class="border border-amber-300 p-2 text-center">2</td><td class="border border-amber-300 p-2">Kunyit</td><td class="border border-amber-300 p-2">sarempang</td></tr>
+            <tr><td class="border border-amber-300 p-2 text-center">3</td><td class="border border-amber-300 p-2">Pari</td><td class="border border-amber-300 p-2">sairis</td></tr>
+            <tr><td class="border border-amber-300 p-2 text-center">4</td><td class="border border-amber-300 p-2">Wedang</td><td class="border border-amber-300 p-2">saunting</td></tr>
+          </tbody>
+        </table>`,
+        question: "Pasangan jeneng barang lan tembung wilangan saperangan kang bener yaiku nomer ....",
+        options: [
+          { id: "A", text: "1 lan 2", isCorrect: true },
+          { id: "B", text: "1 lan 3", isCorrect: false },
+          { id: "C", text: "2 lan 4", isCorrect: false },
+          { id: "D", text: "3 lan 4", isCorrect: false }
+        ],
+        hint: "Gula jawa kang tangkepan diwilang 'satangkep', dene empon-empon kaya jae lan kunyit diwilang 'sarempang'."
+      },
+      {
+        number: 5,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Siti ngrewangi ibu ngladeni dhayoh. Siti nggawe teh manis ....",
+        question: "Tembung wilangan saperangan kang trep kanggo nglengkapi ukara kasebut yaiku ....",
+        options: [
+          { id: "A", text: "sacangkir", isCorrect: true },
+          { id: "B", text: "salembar", isCorrect: false },
+          { id: "C", text: "saler", isCorrect: false },
+          { id: "D", text: "sawuli", isCorrect: false }
+        ],
+        hint: "Ombèn-ombèn kaya teh utawa kopi diwadhahi cangkir utawa gelas, mula diwilang nganggo 'sacangkir' utawa 'sagelas'."
+      },
+      {
+        number: 6,
+        type: "PG",
+        imageFile: "soal_6_pari_sawuli.png",
+        promptChatGPT: "Ilustrasi kartun edukasi anak SD dengan latar belakang putih bersih: satu tangkai bulir padi kuning keemasan yang berisi butiran padi (pari sawuli).",
+        stimulus: "Gatekna gambar tanduran pari kang mung sak gagang ing ngisor iki!",
+        question: "Tembung wilangan saperangan kang trep kanggo gambar kasebut yaiku ....",
+        options: [
+          { id: "A", text: "Pari sawuli", isCorrect: true },
+          { id: "B", text: "Pari salirang", isCorrect: false },
+          { id: "C", text: "Pari satangkep", isCorrect: false },
+          { id: "D", text: "Pari sasunduk", isCorrect: false }
+        ],
+        hint: "Sak gagang wiji pari diarani 'sawuli'."
+      },
+      {
+        number: 7,
+        type: "PG",
+        imageFile: null,
+        stimulus: `<strong>Wacan kanggo soal nomer 7 - 9</strong><br>
+        Pak Wibawa duwe sawah jembar ing pinggir desa. Ing sawah iku ditanduri pari lan palawija. Saben esuk Pak Wibawa ngileni banyu lan matun suket kanthi sregep. Yen wis mangsane panen, pari mau diundhuh kanggo kabutuhan kulawarga lan didol menyang pasar.`,
+        question: "Ukara baku (gagasan pokok) paragraf ing ndhuwur yaiku ....",
+        options: [
+          { id: "A", text: "Pak Wibawa duwe sawah jembar ing pinggir desa.", isCorrect: true },
+          { id: "B", text: "Saben esuk Pak Wibawa ngileni banyu lan matun suket.", isCorrect: false },
+          { id: "C", text: "Pari diundhuh kanggo kabutuhan kulawarga.", isCorrect: false },
+          { id: "D", text: "Asil panen didol menyang pasar.", isCorrect: false }
+        ],
+        hint: "Ukara baku paragraf deduktif mapan ing ukara kapisan kang njlentrehake inti crita sakabehe."
+      },
+      {
+        number: 8,
+        type: "PG",
+        imageFile: null,
+        stimulus: `<strong>Wacan:</strong> Pak Wibawa duwe sawah jembar ing pinggir desa. Ing sawah iku ditanduri pari lan palawija. Saben esuk Pak Wibawa ngileni banyu lan matun suket kanthi sregep.`,
+        question: "Miturut wacan ing ndhuwur, Pak Wibawa ngileni banyu lan matun suket ing wayah ....",
+        options: [
+          { id: "A", text: "esuk", isCorrect: true },
+          { id: "B", text: "awan", isCorrect: false },
+          { id: "C", text: "sore", isCorrect: false },
+          { id: "D", text: "wengi", isCorrect: false }
+        ],
+        hint: "Wacanen maneh ukara kaping telu ing wacan: 'Saben ... Pak Wibawa ngileni banyu'."
+      },
+      {
+        number: 9,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Ing wacan kasebut ana tembung <em>matun</em> lan <em>diundhuh</em>.",
+        question: "Tegese tembung <strong>matun</strong> lan <strong>diundhuh</strong> yaiku ....",
+        options: [
+          { id: "A", text: "ngresiki suket lan njupuk asil panen", isCorrect: true },
+          { id: "B", text: "nandur wiji lan menehi rabuk", isCorrect: false },
+          { id: "C", text: "ngethok wit lan ngobong dami", isCorrect: false },
+          { id: "D", text: "nggiling pari lan adol beras", isCorrect: false }
+        ],
+        hint: "Matun tegese njabuti/ngresiki suket ing sela-selane tanduran pari, dene diundhuh tegese dipetik utawa dipanen."
+      },
+      {
+        number: 10,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Ing pagelaran wayang kulit ana paraga utama kang ngatur lumakune crita, nywarakake antawacana wayang, lan nuthuk kothak.",
+        question: "Paraga kang jejibahane nglakokake wayang kulit diarani ....",
+        options: [
+          { id: "A", text: "Dhalang", isCorrect: true },
+          { id: "B", text: "Niyaga", isCorrect: false },
+          { id: "C", text: "Waranggana", isCorrect: false },
+          { id: "D", text: "Penyimping", isCorrect: false }
+        ],
+        hint: "Niyaga iku tukang nabuh gamelan, waranggana iku penyanyi (sindhen), dene kang nglakokake wayang yaiku Dhalang."
+      },
+      {
+        number: 11,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Pagelaran wayang kulit mbutuhake maneka warna piranti supaya bisa lumaku kanthi apik.",
+        question: "Piranti ing pagelaran wayang kang wujud layar kain putih kanggo nampilake wewayangan diarani ....",
+        options: [
+          { id: "A", text: "Kelir", isCorrect: true },
+          { id: "B", text: "Debog", isCorrect: false },
+          { id: "C", text: "Blencong", isCorrect: false },
+          { id: "D", text: "Cempala", isCorrect: false }
+        ],
+        hint: "Debog iku wit gedhang kanggo nancepake wayang, blencong iku lampu, dene layar putih kanggo nampilake wayang arane Kelir."
+      },
+      {
+        number: 12,
+        type: "PG",
+        imageFile: "soal_12_blencong_wayang.png",
+        promptChatGPT: "Ilustrasi vektor edukasi budaya Jawa dengan latar belakang putih: lampu tradisional blencong wayang kulit berbentuk burung garuda dari perunggu dengan nyala api hangat di tengahnya.",
+        stimulus: "Gatekna gambar piranti lampu tradhisional ing pagelaran wayang kulit ing ngisor iki!",
+        question: "Piranti pagelaran wayang kang gunane kanggo madhangi kelir kaya ing gambar kasebut arane ....",
+        options: [
+          { id: "A", text: "Blencong", isCorrect: true },
+          { id: "B", text: "Kayon", isCorrect: false },
+          { id: "C", text: "Keprak", isCorrect: false },
+          { id: "D", text: "Cempala", isCorrect: false }
+        ],
+        hint: "Lampu kang digantung ing ndhuwur sirahe dhalang kanggo madhangi kelir lan gawe ayang-ayang wayang diarani Blencong."
+      },
+      {
+        number: 13,
+        type: "PG",
+        imageFile: "soal_13_tabel_piranti_wayang.png",
+        promptChatGPT: "Ilustrasi grid 4 kotak edukasi piranti wayang kulit dengan latar putih bersih: (1) Gunungan/Kayon Jawa bermotif hutan dan gapura, (2) Debog batang pohon pisang untuk menancapkan wayang, (3) Cempala pemukul kayu dhalang, (4) Wayang kulit tokoh Arjuna.",
+        stimulus: `Gatekna gambar 4 piranti pagelaran wayang lan katrangan jenenge iki!<br>
+        (1) Gambar 1 = Kayon / Gunungan<br>
+        (2) Gambar 2 = Debog<br>
+        (3) Gambar 3 = Cempala<br>
+        (4) Gambar 4 = Kelir`,
+        question: "Pasangan gambar lan jeneng piranti pagelaran wayang kang trep yaiku nomer ....",
+        options: [
+          { id: "A", text: "(1), (2), lan (3)", isCorrect: true },
+          { id: "B", text: "(1), (2), lan (4)", isCorrect: false },
+          { id: "C", text: "(2), (3), lan (4)", isCorrect: false },
+          { id: "D", text: "(1), (3), lan (4)", isCorrect: false }
+        ],
+        hint: "Delengen gambar nomer 4: gambar nomer 4 iku wujude paraga wayang kulit, dudu kelir (layar)."
+      },
+      {
+        number: 14,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Saben piranti ing pagelaran wayang kulit nduweni makna simbolis utawa pralambang tumrap uripe manungsa.",
+        question: "Debog (wit gedhang) ing pagelaran wayang kulit dadi pralambang utawa simbol gegambaran ....",
+        options: [
+          { id: "A", text: "bumi utawa jagad papan panggonane manungsa", isCorrect: true },
+          { id: "B", text: "srengenge lan rembulan ing langit", isCorrect: false },
+          { id: "C", text: "angkasa utawa angen-angene manungsa", isCorrect: false },
+          { id: "D", text: "swara atine manungsa", isCorrect: false }
+        ],
+        hint: "Kelir dadi pralambang angkasa, blencong dadi pralambang srengenge/pepadhang, dene debog kanggo ngadegake wayang dadi pralambang bumi."
+      },
+      {
+        number: 15,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Nalika pagelaran wayang kulit lumaku, dhalang dibantu dening wong kang nata lan nyiapake wayang ing sisih kiwa tengene kelir.",
+        question: "Wong kang jejibahane nyimping utawa nata lan nyawisake wayang ing kiwa tengene dhalang diarani ....",
+        options: [
+          { id: "A", text: "penyimping", isCorrect: true },
+          { id: "B", text: "niyaga", isCorrect: false },
+          { id: "C", text: "waranggana", isCorrect: false },
+          { id: "D", text: "wirang", isCorrect: false }
+        ],
+        hint: "Tembung dhasare yaiku 'simping' (nata wayang ing debog kiwa tengen), mula wonge diarani penyimping."
+      },
+      {
+        number: 16,
+        type: "PG",
+        imageFile: null,
+        stimulus: `<strong>Wacanen kanthi teliti!</strong><br>
+        Pagelaran wayang kulit ora mung dadi tontonan, nanging uga dadi tuntunan urip. Saka crita lakon wayang, penonton bisa sinau babagan watak satriya kang jujur, bela bebener, lan ngajeni wong tuwa. Kajaba iku, iringan gending gamelan lan suluke ki dhalang nambah rasa endah ing pagelaran kasebut.`,
+        question: "Pratelan kang trep miturut wacan ing ndhuwur yaiku ....",
+        options: [
+          { id: "A", text: "Pagelaran wayang kulit dadi tontonan uga tuntunan babagan watak becik.", isCorrect: true },
+          { id: "B", text: "Pagelaran wayang kulit mung kanggo pamer sandhangan.", isCorrect: false },
+          { id: "C", text: "Penonton wayang ora oleh ngrungokake gending gamelan.", isCorrect: false },
+          { id: "D", text: "Crita wayang mung nyritakake babagan tetanen ing sawah.", isCorrect: false }
+        ],
+        hint: "Gatekna ukara kapisan lan kapindho ing wacan kasebut!"
+      },
+      {
+        number: 17,
+        type: "PG",
+        imageFile: "soal_17_ricikan_gamelan.png",
+        promptChatGPT: "Ilustrasi 4 alat musik gamelan Jawa dengan latar belakang putih bersih: (1) Bonang barung dengan deretan pencon perunggu di atas rancakan kayu merah berukir emas, (2) Rebab alat musik gesek tradisional Jawa, (3) Suling bambu Jawa, (4) Kendhang Jawa di atas ancak kayu.",
+        stimulus: `Gatekna gambar 4 ricikan gamelan ing ndhuwur!<br>
+        (1) Gambar 1 = Bonang<br>
+        (2) Gambar 2 = Kendhang<br>
+        (3) Gambar 3 = Suling<br>
+        (4) Gambar 4 = Saron`,
+        question: "Pasangan gambar lan jeneng ricikan gamelan kang trep yaiku nomer ....",
+        options: [
+          { id: "A", text: "(1) lan (3)", isCorrect: true },
+          { id: "B", text: "(1) lan (2)", isCorrect: false },
+          { id: "C", text: "(2) lan (4)", isCorrect: false },
+          { id: "D", text: "(3) lan (4)", isCorrect: false }
+        ],
+        hint: "Delengen gambar (1) wujud pencon jejer yaiku Bonang, lan gambar (3) saka pring bolong-bolong yaiku Suling."
+      },
+      {
+        number: 18,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Ricikan gamelan iku wujude warna-warna, ana sing wujud pencon, tebokan, kawat, lan wilahan.",
+        question: "Ricikan gamelan ing ngisor iki kang wujude <strong>wilahan</strong> (bilah logam/kayu) yaiku ....",
+        options: [
+          { id: "A", text: "Saron lan Demung", isCorrect: true },
+          { id: "B", text: "Gong lan Kempul", isCorrect: false },
+          { id: "C", text: "Kendhang lan Ketipung", isCorrect: false },
+          { id: "D", text: "Rebab lan Siter", isCorrect: false }
+        ],
+        hint: "Gong/kempul iku pencon, kendhang iku tebokan, rebab/siter iku kawat, dene wilahan yaiku saron, demung, gender, lan gambang."
+      },
+      {
+        number: 19,
+        type: "PG",
+        imageFile: "soal_19_rebab_dan_gong.png",
+        promptChatGPT: "Ilustrasi 2 alat musik gamelan Jawa berdampingan dengan latar putih: sebelah kiri adalah Rebab (alat musik gesek Jawa dengan busur) dan sebelah kanan adalah Gong Ageng besar menggantung di gayor kayu ukir.",
+        stimulus: "Gatekna gambar ricikan gamelan Rebab (kiwa) lan Gong (tengen) ing ngisor iki!",
+        question: "Carane ngunekake ricikan gamelan loro ing gambar kasebut yaiku ....",
+        options: [
+          { id: "A", text: "digesek lan dithuthuk", isCorrect: true },
+          { id: "B", text: "disebul lan ditabok", isCorrect: false },
+          { id: "C", text: "dipetik lan disebul", isCorrect: false },
+          { id: "D", text: "ditabok lan digesek", isCorrect: false }
+        ],
+        hint: "Rebab diunekake kanthi cara digesek, dene Gong diunekake kanthi cara dithuthuk nganggo tabuh."
+      },
+      {
+        number: 20,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Gatekna ukara basa ngoko ing ngisor iki!<br><strong>'Bapak lagi ngrungokake gending gamelan ing pendhapa.'</strong>",
+        question: "Ukara kasebut yen diowahi dadi basa krama alus kang trep yaiku ....",
+        options: [
+          { id: "A", text: "Bapak saweg midhangetaken gending gamelan wonten ing pendhapa.", isCorrect: true },
+          { id: "B", text: "Bapak lagi mirengake gending gamelan ing pendhapa.", isCorrect: false },
+          { id: "C", text: "Bapak saweg ngrungokaken gending gamelan wonten pendhapa.", isCorrect: false },
+          { id: "D", text: "Bapak nembe mirsani gending gamelan teng pendhapa.", isCorrect: false }
+        ],
+        hint: "Basa krama inggile 'lagi' yaiku 'saweg', 'ngrungokake' kanggo wong tuwa yaiku 'midhangetaken', lan 'ing' yaiku 'wonten ing'."
+      },
+      {
+        number: 21,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Ing masyarakat ana maneka warna pakaryan utawa panggawean kanggo nyukupi kabutuhan urip.",
+        question: "Wong kang pakaryane nglakokake sepur (kereta api) diarani ....",
+        options: [
+          { id: "A", text: "masinis", isCorrect: true },
+          { id: "B", text: "pilot", isCorrect: false },
+          { id: "C", text: "kusir", isCorrect: false },
+          { id: "D", text: "nakhoda", isCorrect: false }
+        ],
+        hint: "Pilot nglakokake montor mabur, kusir nglakokake dhokar, nakhoda nglakokake kapal laut, dene sepur dilakokake dening masinis."
+      },
+      {
+        number: 22,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Saben pakaryan ing basa Jawa duwe jeneng dhewe-dhewe miturut gaweane.",
+        question: "Kundhi yaiku wong kang pakaryane ....",
+        options: [
+          { id: "A", text: "gawe grabah saka lemah lempung", isCorrect: true },
+          { id: "B", text: "gawe barang saka wesi", isCorrect: false },
+          { id: "C", text: "nglakokake prau ing segara", isCorrect: false },
+          { id: "D", text: "mbeleh kewan raja kaya", isCorrect: false }
+        ],
+        hint: "Tukang gawe kendhi, kwali, lan grabah saka lempung diarani Kundhi (dene pandhe iku tukang wesi, jagal tukang mbeleh kewan)."
+      },
+      {
+        number: 23,
+        type: "PG",
+        imageFile: "soal_23_pakaryan_petani.png",
+        promptChatGPT: "Ilustrasi kartun anak SD yang ceria dengan latar putih: seorang petani Jawa memakai caping bambu, baju lengan panjang, membawa cangkul di sawah hijau dengan latar tanaman padi.",
+        stimulus: "Gatekna gambar panggawean wong nganggo caping lan nggawa pacul ing sawah iki!",
+        question: "Panggawean kang ana ing gambar kasebut diarani ....",
+        options: [
+          { id: "A", text: "among tani", isCorrect: true },
+          { id: "B", text: "misaya mina", isCorrect: false },
+          { id: "C", text: "undhagi", isCorrect: false },
+          { id: "D", text: "kemasan", isCorrect: false }
+        ],
+        hint: "Wong kang pakaryane nenandur lan ngolah sawah diarani among tani (petani)."
+      },
+      {
+        number: 24,
+        type: "PG",
+        imageFile: null,
+        stimulus: `Gatekna pratelan pakaryan lan jejibahane ing ngisor iki!<br>
+        (1) Pandhe yaiku wong sing gaweane gawe barang saka wesi.<br>
+        (2) Blandhong yaiku wong sing gaweane njahit klambi.<br>
+        (3) Nakhoda yaiku wong sing gaweane nglakokake kapal laut.<br>
+        (4) Jlagra yaiku wong sing gaweane ngobati wong lara.`,
+        question: "Pakaryan lan jejibahane kang bener saka pratelan ing ndhuwur yaiku ....",
+        options: [
+          { id: "A", text: "(1) lan (3)", isCorrect: true },
+          { id: "B", text: "(1) lan (2)", isCorrect: false },
+          { id: "C", text: "(2) lan (4)", isCorrect: false },
+          { id: "D", text: "(3) lan (4)", isCorrect: false }
+        ],
+        hint: "Blandhong iku tukang negor kayu ing alas, dene jlagra iku tukang natah watu. Mula kang bener mung nomer (1) lan (3)."
+      },
+      {
+        number: 25,
+        type: "PG",
+        imageFile: null,
+        stimulus: "Pak Darmo pakaryane gawe lemari, meja, kursi, lan lawang saka kayu ing omahe.",
+        question: "Pakaryane Pak Darmo ing basa Jawa diarani ....",
+        options: [
+          { id: "A", text: "undhagi", isCorrect: true },
+          { id: "B", text: "kemasan", isCorrect: false },
+          { id: "C", text: "gemblak", isCorrect: false },
+          { id: "D", text: "carik", isCorrect: false }
+        ],
+        hint: "Tukang kayu diarani undhagi, tukang emas diarani kemasan, dene tukang kuningan diarani gemblak."
+      },
+      {
+        number: 26,
+        type: "URAIAN",
+        imageFile: "soal_26_wilangan_uraian.png",
+        promptChatGPT: "Ilustrasi 4 gambar benda budaya dan makanan Jawa dalam 4 kotak berjajar dengan latar putih: (1) Ses Sisir pisang kuning matang (gedhang salirang), (2) Sepiring nasi pulen putih (sega sapiring), (3) Sebatang lidi/rambut/benang tipis (benang saler), (4) Setandan buah kelapa (klapa sajanjang).",
+        stimulus: "Gatekna gambar 4 barang ing ndhuwur: (1) Gedhang, (2) Sega, (3) Benang, lan (4) Klapa!",
+        question: "Tulisen tembung wilangan saperangan kanggo ngarani gambar ing ndhuwur!",
+        subFields: [
+          { key: "a", label: "a. Gedhang (1 sisir) = gedhang ....", expected: ["salirang", "gedhangsalirang"] },
+          { key: "b", label: "b. Sega (1 piring) = sega ....", expected: ["sapiring", "segasapiring"] },
+          { key: "c", label: "c. Benang (1 helai) = benang ....", expected: ["saler", "benangsaler"] },
+          { key: "d", label: "d. Klapa (1 tandan) = klapa ....", expected: ["sajanjang", "klapasajanjang"] }
+        ],
+        hint: "Gedhang sak sisir = salirang, sega sak piring = sapiring, benang sak helai = saler, klapa sak tandan = sajanjang."
+      },
+      {
+        number: 27,
+        type: "URAIAN",
+        imageFile: null,
+        stimulus: "Ing pagelaran wayang kulit ana maneka warna piranti kang digunakake dening ki dhalang.",
+        question: "Tulisen papat (4) piranti pagelaran wayang kulit kang kokweruhi!",
+        subFields: [
+          { key: "a", label: "1. Piranti kapisan:", type: "PIRANTI_WAYANG" },
+          { key: "b", label: "2. Piranti kapindho:", type: "PIRANTI_WAYANG" },
+          { key: "c", label: "3. Piranti katelu:", type: "PIRANTI_WAYANG" },
+          { key: "d", label: "4. Piranti kapapat:", type: "PIRANTI_WAYANG" }
+        ],
+        hint: "Tuladhane piranti pagelaran wayang: wayang, kelir, debog, blencong, kayon (gunungan), cempala, keprak, kothak wayang, lan gamelan."
+      },
+      {
+        number: 28,
+        type: "URAIAN",
+        imageFile: null,
+        stimulus: "Ricikan gamelan dibedakake miturut cara ngunekake, ana sing disebul, digesek, dipetik, ditabok, lan dithuthuk.",
+        question: "Sebutna papat (4) ricikan gamelan kang cara ngunekake kanthi <strong>dithuthuk</strong>!",
+        subFields: [
+          { key: "a", label: "1. Ricikan kapisan:", type: "GAMELAN_THUTHUK" },
+          { key: "b", label: "2. Ricikan kapindho:", type: "GAMELAN_THUTHUK" },
+          { key: "c", label: "3. Ricikan katelu:", type: "GAMELAN_THUTHUK" },
+          { key: "d", label: "4. Ricikan kapapat:", type: "GAMELAN_THUTHUK" }
+        ],
+        hint: "Tuladhane ricikan gamelan kang dithuthuk: saron, demung, peking, bonang, kenong, kethuk, kempul, gong, gender, gambang, lan slenthem."
+      },
+      {
+        number: 29,
+        type: "URAIAN",
+        imageFile: "soal_29_suling_lan_siter.png",
+        promptChatGPT: "Ilustrasi 2 alat musik gamelan Jawa berdampingan dengan latar putih: sebelah kiri adalah Suling bambu tradisional Jawa dan sebelah kanan adalah Siter (alat musik petik berdawai dengan kotak kayu berukir emas).",
+        stimulus: "Gatekna gambar ricikan gamelan Suling (gambar 1) lan Siter (gambar 2) ing ngisor iki!",
+        question: "Tulisen carane ngunekake ricikan gamelan loro ing gambar ndhuwur!",
+        subFields: [
+          { key: "a", label: "a. Cara ngunekake Suling (gambar 1) yaiku ....", expected: ["disebul", "kanthidisebul"] },
+          { key: "b", label: "b. Cara ngunekake Siter (gambar 2) yaiku ....", expected: ["dipetik", "dicuwik", "kanthidipetik", "kanthidicuwik"] }
+        ],
+        hint: "Suling saka pring diunekake kanthi cara 'disebul', dene siter kang ana kawate diunekake kanthi cara 'dipetik' utawa 'dicuwik'."
+      },
+      {
+        number: 30,
+        type: "URAIAN",
+        imageFile: null,
+        stimulus: "Gatekna jejibahan pakaryan ing ngisor iki banjur tulisen arane pakaryan ing basa Jawa!",
+        question: "Isinen arane pakaryan (pegawean) miturut jejibahane!",
+        subFields: [
+          { key: "a", label: "1. Wong sing gaweane mbeleh kewan raja kaya (sapi/wedhus):", expected: ["jagal"] },
+          { key: "b", label: "2. Wong sing gaweane nglakokake dhokar/andhong:", expected: ["kusir"] },
+          { key: "c", label: "3. Wong sing gaweane nembang mbarengi gamelan ing wayangan:", expected: ["sindhen", "sinden", "waranggana"] },
+          { key: "d", label: "4. Wong sing gaweane natah watu:", expected: ["jlagra"] }
+        ],
+        hint: "Tukang mbeleh kewan = jagal; sing nglakokake dhokar = kusir; penyanyi gamelan = sindhen/waranggana; tukang watu = jlagra."
+      }
+    ];
+
+    /**
+     * GENERATOR ILUSTRASI VEKTOR SVG MANDIRI UNTUK SOAL BERGAMBAR
+     */
+    function getFallbackSvgForQuestion(qNum) {
+      switch (qNum) {
+        case 2:
+          return `<svg viewBox="0 0 420 240" class="w-full max-w-md h-auto">
+            <rect x="10" y="10" width="400" height="220" rx="18" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+            <!-- Seikat Kangkung Saunting -->
+            <g transform="translate(210, 120) rotate(-18)">
+              <!-- Batang bawah -->
+              <path d="M-110,-12 L30,-6 M-115,-4 L30,-2 M-112,4 L30,2 M-108,12 L30,6" stroke="#86EFAC" stroke-width="6" stroke-linecap="round"/>
+              <!-- Tali pengikat -->
+              <rect x="-25" y="-18" width="12" height="36" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+              <!-- Daun-daun kangkung hijau -->
+              <ellipse cx="45" cy="-24" rx="34" ry="12" transform="rotate(-22 45 -24)" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+              <ellipse cx="75" cy="-10" rx="38" ry="13" transform="rotate(-8 75 -10)" fill="#22C55E" stroke="#14532D" stroke-width="2"/>
+              <ellipse cx="82" cy="10" rx="36" ry="13" transform="rotate(10 82 10)" fill="#15803D" stroke="#14532D" stroke-width="2"/>
+              <ellipse cx="48" cy="24" rx="34" ry="12" transform="rotate(24 48 24)" fill="#22C55E" stroke="#14532D" stroke-width="2"/>
+              <ellipse cx="25" cy="-16" rx="28" ry="10" transform="rotate(-35 25 -16)" fill="#4ADE80" stroke="#14532D" stroke-width="2"/>
+              <ellipse cx="25" cy="16" rx="28" ry="10" transform="rotate(35 25 16)" fill="#4ADE80" stroke="#14532D" stroke-width="2"/>
+            </g>
+            <text x="210" y="212" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#166534">Sayur Kangkung Ditaleni</text>
+          </svg>`;
+        case 6:
+          return `<svg viewBox="0 0 420 240" class="w-full max-w-md h-auto">
+            <rect x="10" y="10" width="400" height="220" rx="18" fill="#FEFCE8" stroke="#FDE047" stroke-width="3"/>
+            <!-- Setangkai Pari Sawuli -->
+            <path d="M120,185 Q190,110 295,65" fill="none" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M150,155 Q115,120 95,135" fill="none" stroke="#4D7C0F" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#FACC15" stroke="#A16207" stroke-width="2">
+              <ellipse cx="215" cy="105" rx="12" ry="6" transform="rotate(-45 215 105)"/>
+              <ellipse cx="235" cy="95" rx="12" ry="6" transform="rotate(-40 235 95)"/>
+              <ellipse cx="255" cy="84" rx="12" ry="6" transform="rotate(-35 255 84)"/>
+              <ellipse cx="275" cy="74" rx="12" ry="6" transform="rotate(-30 275 74)"/>
+              <ellipse cx="295" cy="65" rx="12" ry="6" transform="rotate(-25 295 65)"/>
+              <ellipse cx="225" cy="118" rx="12" ry="6" transform="rotate(15 225 118)"/>
+              <ellipse cx="245" cy="107" rx="12" ry="6" transform="rotate(15 245 107)"/>
+              <ellipse cx="265" cy="96" rx="12" ry="6" transform="rotate(15 265 96)"/>
+              <ellipse cx="285" cy="85" rx="12" ry="6" transform="rotate(15 285 85)"/>
+            </g>
+            <text x="210" y="212" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#854D0E">Sak Gagang Wiji Pari</text>
+          </svg>`;
+        case 12:
+          return `<svg viewBox="0 0 420 260" class="w-full max-w-md h-auto">
+            <rect x="10" y="10" width="400" height="240" rx="18" fill="#1E293B" stroke="#F59E0B" stroke-width="3"/>
+            <!-- Rantai Gantung Blencong -->
+            <line x1="210" y1="15" x2="210" y2="65" stroke="#FBBF24" stroke-width="4" stroke-dasharray="6 4"/>
+            <!-- Badan Blencong Perunggu -->
+            <path d="M150,95 Q210,55 270,95 L250,150 Q210,170 170,150 Z" fill="#D97706" stroke="#FEF08A" stroke-width="3"/>
+            <path d="M120,105 Q155,80 175,115 Q145,130 120,105 Z" fill="#F59E0B" stroke="#FEF08A" stroke-width="2.5"/>
+            <path d="M300,105 Q265,80 245,115 Q275,130 300,105 Z" fill="#F59E0B" stroke="#FEF08A" stroke-width="2.5"/>
+            <!-- Nyala Api Blencong -->
+            <ellipse cx="210" cy="175" rx="38" ry="26" fill="#FEF08A" opacity="0.35"/>
+            <path d="M210,145 Q225,168 210,185 Q195,168 210,145 Z" fill="#FDE047" stroke="#EA580C" stroke-width="2"/>
+            <text x="210" y="228" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#FDE68A">Lampu kanggo Madhangi Kelir</text>
+          </svg>`;
+        case 13:
+          return `<svg viewBox="0 0 460 270" class="w-full max-w-lg h-auto">
+            <rect x="8" y="8" width="444" height="254" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+            <!-- 1. Kayon / Gunungan -->
+            <g transform="translate(65, 75)">
+              <path d="M0,-48 Q38,-5 32,35 L-32,35 Q-38,-5 0,-48 Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.5"/>
+              <line x1="0" y1="-48" x2="0" y2="55" stroke="#451A03" stroke-width="3"/>
+              <text x="0" y="75" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(1) Kayon</text>
+            </g>
+            <!-- 2. Debog -->
+            <g transform="translate(175, 75)">
+              <rect x="-42" y="-14" width="84" height="28" rx="10" fill="#84CC16" stroke="#3F6212" stroke-width="2.5"/>
+              <ellipse cx="40" cy="0" rx="6" ry="13" fill="#ECFCCB" stroke="#3F6212" stroke-width="2"/>
+              <text x="0" y="75" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(2) Debog</text>
+            </g>
+            <!-- 3. Cempala -->
+            <g transform="translate(285, 75)">
+              <rect x="-14" y="-5" width="28" height="36" rx="6" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+              <rect x="-7" y="-38" width="14" height="34" rx="5" fill="#D97706" stroke="#451A03" stroke-width="2.5"/>
+              <text x="0" y="75" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(3) Cempala</text>
+            </g>
+            <!-- 4. Wayang Kulit -->
+            <g transform="translate(395, 75)">
+              <circle cx="0" cy="-26" r="12" fill="#FBBF24" stroke="#78350F" stroke-width="2"/>
+              <path d="M-15,-12 L15,-12 L10,30 L-10,30 Z" fill="#EA580C" stroke="#78350F" stroke-width="2"/>
+              <line x1="0" y1="-38" x2="0" y2="52" stroke="#451A03" stroke-width="2.5"/>
+              <text x="0" y="75" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(4) Wayang</text>
+            </g>
+          </svg>`;
+        case 17:
+          return `<svg viewBox="0 0 460 270" class="w-full max-w-lg h-auto">
+            <rect x="8" y="8" width="444" height="254" rx="16" fill="#FFFBEB" stroke="#FCD34D" stroke-width="3"/>
+            <!-- 1. Bonang -->
+            <g transform="translate(115, 70)">
+              <rect x="-75" y="0" width="150" height="24" rx="5" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+              <circle cx="-50" cy="-6" r="12" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+              <circle cx="-17" cy="-6" r="12" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+              <circle cx="17" cy="-6" r="12" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+              <circle cx="50" cy="-6" r="12" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+              <text x="0" y="46" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="13" fill="#1E293B">(1) Bonang</text>
+            </g>
+            <!-- 2. Rebab -->
+            <g transform="translate(345, 70)">
+              <line x1="0" y1="-38" x2="0" y2="28" stroke="#78350F" stroke-width="4"/>
+              <path d="M-16,0 Q0,-12 16,0 L12,22 Q0,30 -12,22 Z" fill="#F59E0B" stroke="#78350F" stroke-width="2"/>
+              <line x1="-26" y1="10" x2="26" y2="5" stroke="#451A03" stroke-width="2.5"/>
+              <text x="0" y="46" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="13" fill="#1E293B">(2) Rebab</text>
+            </g>
+            <!-- 3. Suling -->
+            <g transform="translate(115, 195)">
+              <rect x="-70" y="-7" width="140" height="14" rx="6" fill="#FDE047" stroke="#A16207" stroke-width="2"/>
+              <circle cx="-25" cy="0" r="3" fill="#451A03"/><circle cx="-10" cy="0" r="3" fill="#451A03"/>
+              <circle cx="5" cy="0" r="3" fill="#451A03"/><circle cx="20" cy="0" r="3" fill="#451A03"/>
+              <text x="0" y="34" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="13" fill="#1E293B">(3) Suling</text>
+            </g>
+            <!-- 4. Kendhang -->
+            <g transform="translate(345, 195)">
+              <path d="M-45,-16 Q0,-26 45,-16 L45,16 Q0,26 -45,16 Z" fill="#EA580C" stroke="#7C2D12" stroke-width="2.5"/>
+              <ellipse cx="-45" cy="0" rx="7" ry="16" fill="#FEF3C7" stroke="#7C2D12" stroke-width="2"/>
+              <ellipse cx="45" cy="0" rx="7" ry="16" fill="#FEF3C7" stroke="#7C2D12" stroke-width="2"/>
+              <text x="0" y="36" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="13" fill="#1E293B">(4) Kendhang</text>
+            </g>
+          </svg>`;
+        case 19:
+          return `<svg viewBox="0 0 460 250" class="w-full max-w-lg h-auto">
+            <rect x="8" y="8" width="444" height="234" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+            <!-- Rebab (Kiri) -->
+            <g transform="translate(125, 115)">
+              <line x1="0" y1="-75" x2="0" y2="65" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-26,0 Q0,-20 26,0 L20,42 Q0,55 -20,42 Z" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+              <path d="M-45,22 Q0,10 45,18" fill="none" stroke="#451A03" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="0" y="92" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#1E293B">Rebab</text>
+            </g>
+            <!-- Gong (Kanan) -->
+            <g transform="translate(335, 115)">
+              <rect x="-65" y="-75" width="130" height="12" rx="4" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+              <line x1="-55" y1="-63" x2="-55" y2="65" stroke="#B91C1C" stroke-width="8"/>
+              <line x1="55" y1="-63" x2="55" y2="65" stroke="#B91C1C" stroke-width="8"/>
+              <circle cx="0" cy="2" r="44" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+              <circle cx="0" cy="2" r="14" fill="#FDE047" stroke="#92400E" stroke-width="2.5"/>
+              <text x="0" y="92" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#1E293B">Gong</text>
+            </g>
+          </svg>`;
+        case 23:
+          return `<svg viewBox="0 0 420 250" class="w-full max-w-md h-auto">
+            <rect x="10" y="10" width="400" height="230" rx="18" fill="#ECFDF5" stroke="#34D399" stroke-width="3"/>
+            <!-- Sawah Hijau -->
+            <path d="M12,175 Q210,150 408,175 L408,228 L12,228 Z" fill="#4ADE80"/>
+            <!-- Sosok Petani Caping & Pacul -->
+            <g transform="translate(200, 120)">
+              <rect x="-24" y="12" width="48" height="52" rx="12" fill="#0284C7" stroke="#0369A1" stroke-width="3"/>
+              <circle cx="0" cy="-12" r="22" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+              <!-- Caping Kerucut -->
+              <polygon points="0,-52 -42,-20 42,-20" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+              <!-- Pacul -->
+              <line x1="36" y1="-35" x2="36" y2="68" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+              <rect x="20" y="-38" width="32" height="12" rx="3" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+            </g>
+            <text x="210" y="218" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#065F46">Nggarap Sawah Nganggo Pacul</text>
+          </svg>`;
+        case 26:
+          return `<svg viewBox="0 0 480 230" class="w-full max-w-xl h-auto">
+            <rect x="8" y="8" width="464" height="214" rx="16" fill="#FFFBEB" stroke="#FBBF24" stroke-width="3"/>
+            <!-- 1. Gedhang Salirang -->
+            <g transform="translate(68, 95)">
+              <path d="M-28,15 Q0,-25 28,15" fill="none" stroke="#FACC15" stroke-width="12" stroke-linecap="round"/>
+              <path d="M-20,22 Q0,-12 20,22" fill="none" stroke="#EAB308" stroke-width="10" stroke-linecap="round"/>
+              <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(1) Gedhang</text>
+            </g>
+            <!-- 2. Sega Sapiring -->
+            <g transform="translate(182, 95)">
+              <ellipse cx="0" cy="18" rx="36" ry="12" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
+              <path d="M-26,15 Q0,-18 26,15 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(2) Sega</text>
+            </g>
+            <!-- 3. Benang Saler -->
+            <g transform="translate(296, 95)">
+              <path d="M-30,15 Q0,-25 30,10" fill="none" stroke="#EC4899" stroke-width="3" stroke-linecap="round"/>
+              <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(3) Benang</text>
+            </g>
+            <!-- 4. Klapa Sajanjang -->
+            <g transform="translate(410, 95)">
+              <line x1="0" y1="-35" x2="0" y2="25" stroke="#65A30D" stroke-width="4"/>
+              <circle cx="-12" cy="-5" r="12" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+              <circle cx="12" cy="0" r="12" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+              <circle cx="-10" cy="16" r="12" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+              <circle cx="10" cy="20" r="12" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+              <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="12" fill="#1E293B">(4) Klapa</text>
+            </g>
+          </svg>`;
+        case 29:
+          return `<svg viewBox="0 0 460 230" class="w-full max-w-lg h-auto">
+            <rect x="8" y="8" width="444" height="214" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+            <!-- 1. Suling -->
+            <g transform="translate(120, 105) rotate(-20)">
+              <rect x="-75" y="-8" width="150" height="16" rx="7" fill="#FDE047" stroke="#A16207" stroke-width="2.5"/>
+              <circle cx="-25" cy="0" r="3.5" fill="#451A03"/><circle cx="-8" cy="0" r="3.5" fill="#451A03"/>
+              <circle cx="9" cy="0" r="3.5" fill="#451A03"/><circle cx="26" cy="0" r="3.5" fill="#451A03"/>
+            </g>
+            <text x="120" y="192" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#1E293B">1. Suling</text>
+            <!-- 2. Siter -->
+            <g transform="translate(335, 105)">
+              <polygon points="-65,20 65,20 45,-22 -45,-22" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+              <line x1="-42" y1="-12" x2="42" y2="-12" stroke="#FEF08A" stroke-width="1.5"/>
+              <line x1="-48" y1="-2" x2="48" y2="-2" stroke="#FEF08A" stroke-width="1.5"/>
+              <line x1="-54" y1="8" x2="54" y2="8" stroke="#FEF08A" stroke-width="1.5"/>
+            </g>
+            <text x="335" y="192" text-anchor="middle" font-family="Nunito" font-weight="bold" font-size="14" fill="#1E293B">2. Siter</text>
+          </svg>`;
+        default:
+          return "";
+      }
+    }
+
+    /**
+     * STATE APLIKASI & PROTEKSI ANTI-COPAS / KLIK KANAN (HANYA UNTUK HALAMAN SISWA)
+     */
+    let currentUser = { userId: "", name: "", absen: "", attemptNumber: 1 };
+    let sessionQuestions = [];
+    let userAnswers = {};
+    let currentIndex = 0;
+    let fontSizeRem = 1.15;
+    let isMusicPlaying = false;
+    let secretClickCount = 0;
+    let isAdminPanelOpen = false;
+
+    const STORAGE_KEY_USERS = "remidial_psas_bjawa4_users_v1";
+    const STORAGE_KEY_LOGS = "remidial_psas_bjawa4_logs_v1";
+    const STORAGE_KEY_SHEET_URL = "remidial_psas_bjawa4_sheet_v2";
+    const DEFAULT_SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbxzgkjFDBo8EfFb4hLjkYrvrs9XX3f29_uz8TqjiGuFLh1R_8gI0cafNN4wrMUVSCrw/exec";
+
+    // Daftar Nomor Absen Siswa yang Wajib Mengikuti Remidial
+    const REMIDIAL_ABSEN_LIST = [1, 2, 4, 6, 7, 11, 12, 13, 15, 16, 17, 18, 19, 21, 22, 24, 25, 27];
+    const ADMIN_PREVIEW_SOAL_ABSEN = 57;
+    const ADMIN_PREVIEW_KKM_POPUP_ABSEN = 58;
+
+    document.addEventListener("contextmenu", (e) => {
+      if (!isAdminPanelOpen) {
+        e.preventDefault();
+        showToast("Klik kanan ora diidinake ing kaca siswa!", "🔒");
+      }
+    });
+
+    document.addEventListener("copy", (e) => {
+      if (!isAdminPanelOpen) {
+        e.preventDefault();
+        showToast("Nyalin tulisan ora diidinake!", "🔒");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!isAdminPanelOpen && (e.ctrlKey || e.metaKey) && ["c", "x", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        openAdminPanel();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Trigger rahasia admin/guru: klik 5x pada tombol SD NEGERI MINOMARTANI 6
+      document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+        secretClickCount++;
+        if (secretClickCount >= 5) {
+          secretClickCount = 0;
+          openAdminPanel();
+        }
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        startExamSession();
+      });
+
+      const savedUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL) || DEFAULT_SPREADSHEET_URL;
+      if (!localStorage.getItem(STORAGE_KEY_SHEET_URL)) {
+        localStorage.setItem(STORAGE_KEY_SHEET_URL, DEFAULT_SPREADSHEET_URL);
+      }
+      document.getElementById("spreadsheetUrlInput").value = savedUrl;
+      updateSheetStatusBadge(savedUrl);
+      renderAdminImageCodes();
+    });
+
+    function generateUserId(name, absen) {
+      const cleanName = name.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6).padEnd(4, "X");
+      const cleanAbsen = String(absen).padStart(2, "0");
+      return `SDNM6-BJ4-${cleanAbsen}-${cleanName}`;
+    }
+
+    function previewStudentProfile(name, absen) {
+      const userId = generateUserId(name, absen);
+      const usersMap = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || "{}");
+      const existing = usersMap[userId];
+      return { userId, nextAttempt: existing ? existing.attempts + 1 : 1 };
+    }
+
+    function registerStudentAttempt(name, absen) {
+      const userId = generateUserId(name, absen);
+      const usersMap = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || "{}");
+      const attemptNumber = usersMap[userId] ? usersMap[userId].attempts + 1 : 1;
+      usersMap[userId] = { userId, name, absen, attempts: attemptNumber, lastActive: new Date().toISOString() };
+      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(usersMap));
+      return { userId, name, absen, attemptNumber };
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareSessionQuestions() {
+      return QUESTIONS_BANK.map(q => {
+        if (q.type === "PG") {
+          return { ...q, shuffledOptions: shuffleArray(q.options) };
+        }
+        return { ...q };
+      });
+    }
+
+    function startExamSession() {
+      const name = document.getElementById("studentName").value.trim();
+      const absen = document.getElementById("studentAbsen").value.trim();
+      if (!name || !absen) {
+        showToast("Mangga isi Jeneng Lengkap lan Nomer Absen dhisik!", "⚠️");
+        return;
+      }
+
+      const absenNum = parseInt(absen, 10);
+      const isValidRange = (absenNum >= 1 && absenNum <= 27) ||
+        absenNum === ADMIN_PREVIEW_SOAL_ABSEN ||
+        absenNum === ADMIN_PREVIEW_KKM_POPUP_ABSEN;
+
+      if (!isValidRange || Number.isNaN(absenNum)) {
+        showToast("Nomer absen mung kasedhiya 1 nganti 27 (utawa kode khusus 57 / 58)!", "⚠️");
+        return;
+      }
+
+      // Nomor khusus 58: tampilkan pop-up kelulusan KKM untuk pratinjau guru/admin
+      if (absenNum === ADMIN_PREVIEW_KKM_POPUP_ABSEN) {
+        showKkmPassedCelebration(name, absenNum);
+        return;
+      }
+
+      // Nomor khusus 57: izinkan guru/admin mengakses soal tanpa mencatat sebagai percobaan siswa
+      if (absenNum === ADMIN_PREVIEW_SOAL_ABSEN) {
+        currentUser = {
+          userId: "ADMIN-SOAL-57",
+          name: name,
+          absen: String(absenNum),
+          attemptNumber: 1
+        };
+        sessionQuestions = prepareSessionQuestions();
+        userAnswers = {};
+        currentIndex = 0;
+
+        document.getElementById("headerAvatar").textContent = "G";
+        document.getElementById("headerName").textContent = `${name} (Mode Guru/Admin)`;
+        document.getElementById("headerAbsen").textContent = `Absen ${absenNum}`;
+        document.getElementById("headerUserId").textContent = `ID: ${currentUser.userId}`;
+        document.getElementById("headerAttempt").textContent = `Pratinjau Soal`;
+
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.add("hidden");
+        document.getElementById("examScreen").classList.remove("hidden");
+
+        renderNavGrid();
+        renderCurrentQuestion();
+        showToast("Mode Guru/Admin (Absen 57): Akses soal dibuka!", "🔑");
+        return;
+      }
+
+      // Siswa nomor 1-27 selain daftar remidial: munculkan pop-up KKM saat tombol diklik
+      if (!REMIDIAL_ABSEN_LIST.includes(absenNum)) {
+        showKkmPassedCelebration(name, absenNum);
+        return;
+      }
+
+      currentUser = registerStudentAttempt(name, absen);
+      sessionQuestions = prepareSessionQuestions();
+      userAnswers = {};
+      currentIndex = 0;
+
+      document.getElementById("headerAvatar").textContent = name.charAt(0).toUpperCase();
+      document.getElementById("headerName").textContent = name;
+      document.getElementById("headerAbsen").textContent = `Absen ${absen}`;
+      document.getElementById("headerUserId").textContent = `ID: ${currentUser.userId}`;
+      document.getElementById("headerAttempt").textContent = `Percobaan ke-${currentUser.attemptNumber}`;
+
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+
+      requestAppFullscreen();
+      playBackgroundMusic();
+      speakEncouragement();
+      recordActivityLog("MULAI_REMIDIAL", null);
+
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    /**
+     * TAMPILAN PERAYAAN & KONFETI BAGI SISWA YANG SUDAH LULUS KKM (TIDAK REMIDIAL)
+     */
+    function showKkmPassedCelebration(name, absenNum) {
+      document.getElementById("kkmStudentName").textContent = name;
+      document.getElementById("kkmStudentAbsen").textContent = absenNum;
+      document.getElementById("kkmPassedModal").classList.remove("hidden");
+
+      launchCelebrationConfetti();
+      playVictoryFanfare();
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(
+          `Selamat ${name}! Nomer absen ${absenNum} sudah lulus KKM dan tidak perlu mengikuti remidial. Hebat sekali, pertahankan prestasimu!`
+        );
+        utter.lang = "id-ID";
+        utter.rate = 1.03;
+        utter.pitch = 1.15;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function closeKkmPassedModal() {
+      document.getElementById("kkmPassedModal").classList.add("hidden");
+      document.getElementById("confettiContainer").innerHTML = "";
+    }
+
+    function launchCelebrationConfetti() {
+      const container = document.getElementById("confettiContainer");
+      container.innerHTML = "";
+      const colors = ["#F59E0B", "#10B981", "#0284C7", "#EC4899", "#FACC15", "#8B5CF6"];
+      const shapes = ["🎉", "⭐", "✨", "🎊", "🏆"];
+
+      for (let i = 0; i < 55; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        const isEmoji = i % 4 === 0;
+        if (isEmoji) {
+          piece.textContent = shapes[i % shapes.length];
+          piece.style.fontSize = `${16 + Math.random() * 14}px`;
+        } else {
+          piece.style.width = `${8 + Math.random() * 8}px`;
+          piece.style.height = `${12 + Math.random() * 10}px`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.borderRadius = "3px";
+        }
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.animationDuration = `${2.2 + Math.random() * 2.5}s`;
+        piece.style.animationDelay = `${Math.random() * 0.8}s`;
+        container.appendChild(piece);
+      }
+    }
+
+    function playVictoryFanfare() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.13);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.13 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.13);
+          osc.stop(ctx.currentTime + idx * 0.13 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function speakEncouragement() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const msgText = `Sugeng rawuh ${currentUser.name} ing aplikasi Remidial PSAS Bahasa Jawa Kelas 4 SD Negeri Minomartani 6. Ayo sinau lan nggarap soal kanthi tliti, jujur, lan semangat!`;
+      const utter = new SpeechSynthesisUtterance(msgText);
+      utter.lang = "id-ID";
+      utter.rate = 1.02;
+      utter.pitch = 1.12;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playBackgroundMusic() {
+      const audio = document.getElementById("bgMusic");
+      audio.volume = 0.22;
+      audio.play().then(() => {
+        isMusicPlaying = true;
+        document.getElementById("toggleMusicBtn").textContent = "🎵";
+      }).catch(() => {
+        isMusicPlaying = false;
+        document.getElementById("toggleMusicBtn").textContent = "🔇";
+      });
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      if (isMusicPlaying) {
+        audio.pause();
+        isMusicPlaying = false;
+        document.getElementById("toggleMusicBtn").textContent = "🔇";
+        showToast("Musik latar dipateni", "🔇");
+      } else {
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          document.getElementById("toggleMusicBtn").textContent = "🎵";
+          showToast("Musik latar diuripake", "🎵");
+        }).catch(() => {
+          showToast("Pastikan file backsound_odb.mp3 ana ing folder kang padha karo index.html", "🎵");
+        });
+      }
+    }
+
+    function changeFontSize(delta) {
+      fontSizeRem = Math.min(1.65, Math.max(0.95, +(fontSizeRem + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--quiz-font-size", `${fontSizeRem}rem`);
+    }
+
+    function resetFontSize() {
+      fontSizeRem = 1.15;
+      document.documentElement.style.setProperty("--quiz-font-size", `${fontSizeRem}rem`);
+    }
+
+    function toggleNavDrawer() {
+      document.getElementById("navDrawer").classList.toggle("hidden");
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      sessionQuestions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        if (answered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.number;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderCurrentQuestion();
+        };
+
+        let styleClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300";
+        if (idx === currentIndex) {
+          styleClass = "bg-amber-500 text-white ring-2 ring-amber-300 scale-105 font-extrabold";
+        } else if (answered) {
+          styleClass = "bg-emerald-400 text-emerald-950 font-extrabold border border-emerald-500";
+        }
+
+        btn.className = `h-8 sm:h-9 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${styleClass}`;
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredCounter").textContent = `${answeredCount}/${sessionQuestions.length}`;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / sessionQuestions.length) * 100}%`;
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.number];
+      if (!ans) return false;
+      if (q.type === "PG") return Boolean(ans);
+      if (q.type === "URAIAN") {
+        return q.subFields.every(sf => ans[sf.key] && ans[sf.key].trim().length > 0);
+      }
+      return false;
+    }
+
+    function renderCurrentQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("qNumberBadge").textContent = `Soal No. ${q.number}`;
+      document.getElementById("qTypeBadge").textContent = q.type === "PG" ? "Pilihan Ganda" : "Uraian Cekak";
+
+      const layout = document.getElementById("questionLayout");
+      const imgWrapper = document.getElementById("imageStimulusWrapper");
+      const imgEl = document.getElementById("stimulusImage");
+      const svgFallbackEl = document.getElementById("stimulusSvgFallback");
+      const bodyCol = document.getElementById("questionBodyCol");
+
+      if (q.imageFile) {
+        layout.className = "grid grid-cols-1 lg:grid-cols-12 gap-6 items-center";
+        imgWrapper.className = "lg:col-span-6 w-full flex justify-center items-center bg-amber-50/50 rounded-2xl border-2 border-amber-200 p-3 sm:p-4 shadow-inner";
+        bodyCol.className = "lg:col-span-6 space-y-4";
+
+        imgEl.classList.remove("hidden");
+        svgFallbackEl.classList.add("hidden");
+        imgEl.onerror = () => {
+          imgEl.classList.add("hidden");
+          svgFallbackEl.classList.remove("hidden");
+          svgFallbackEl.innerHTML = getFallbackSvgForQuestion(q.number);
+        };
+        imgEl.src = q.imageFile;
+      } else {
+        layout.className = "grid grid-cols-1 gap-5 items-start";
+        imgWrapper.className = "hidden";
+        bodyCol.className = "space-y-4";
+      }
+
+      document.getElementById("stimulusText").innerHTML = q.stimulus;
+      document.getElementById("questionText").innerHTML = q.question;
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+
+      if (q.type === "PG") {
+        const selectedId = userAnswers[q.number] || null;
+        q.shuffledOptions.forEach((opt, idx) => {
+          const isSelected = selectedId === opt.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => {
+            userAnswers[q.number] = opt.id;
+            renderCurrentQuestion();
+            renderNavGrid();
+          };
+          btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 cursor-pointer ${
+            isSelected
+              ? "bg-amber-500 text-white border-amber-700 shadow-lg scale-[1.01]"
+              : "bg-white hover:bg-amber-50 text-slate-800 border-slate-200 hover:border-amber-300"
+          }`;
+          btn.innerHTML = `
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-display font-bold text-base sm:text-lg ${
+              isSelected ? "bg-white text-amber-600" : "bg-amber-100 text-amber-800"
+            }">${letters[idx]}</span>
+            <span class="quiz-text font-bold">${opt.text}</span>
+          `;
+          optContainer.appendChild(btn);
+        });
+      } else if (q.type === "URAIAN") {
+        const savedObj = userAnswers[q.number] || {};
+        q.subFields.forEach((sf) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "bg-sky-50/80 border-2 border-sky-200 p-4 rounded-2xl space-y-2";
+          wrapper.innerHTML = `
+            <label class="block font-extrabold text-slate-800 text-sm sm:text-base">${sf.label}</label>
+            <input
+              type="text"
+              value="${savedObj[sf.key] || ""}"
+              placeholder="Ketik wangsulanmu ing kene..."
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-300 focus:border-amber-500 outline-none font-extrabold text-base sm:text-lg bg-white text-slate-900"
+            />
+          `;
+          const inputEl = wrapper.querySelector("input");
+          inputEl.addEventListener("input", (e) => {
+            if (!userAnswers[q.number]) userAnswers[q.number] = {};
+            userAnswers[q.number][sf.key] = e.target.value;
+            renderNavGrid();
+          });
+          optContainer.appendChild(wrapper);
+        });
+      }
+
+      document.getElementById("footerCurrentNum").textContent = currentIndex + 1;
+      document.getElementById("footerTotalNum").textContent = sessionQuestions.length;
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+
+      if (currentIndex === sessionQuestions.length - 1) {
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("finishBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("finishBtn").classList.add("hidden");
+      }
+
+      renderNavGrid();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < sessionQuestions.length) {
+        currentIndex = nextIdx;
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * EVALUASI & PENILAIAN SESUAI PEDOMAN NASKAH PSAS BAHASA JAWA (PG 70% + URAIAN 30%)
+     */
+    function confirmFinishExam() {
+      const answeredCount = sessionQuestions.filter(q => isQuestionAnswered(q)).length;
+      const unanswered = sessionQuestions.length - answeredCount;
+      const summaryEl = document.getElementById("finishModalSummary");
+
+      if (unanswered > 0) {
+        summaryEl.innerHTML = `Kowe lagi mangsuli <strong>${answeredCount} saka ${sessionQuestions.length}</strong> soal (isih ana <strong>${unanswered} soal</strong> kosong). Yakin arep dikumpulake saiki?`;
+      } else {
+        summaryEl.innerHTML = `Apik tenan! Kabeh <strong>30 soal</strong> wis diisi lengkap. Siap ndeleng bijimu?`;
+      }
+      document.getElementById("finishModal").classList.remove("hidden");
+    }
+
+    function closeFinishModal() {
+      document.getElementById("finishModal").classList.add("hidden");
+    }
+
+    function normalizeStr(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    const VALID_PIRANTI_WAYANG = [
+      "wayang", "wayangkulit", "kelir", "debog", "blencong",
+      "kayon", "gunungan", "cempala", "cempolo", "keprak",
+      "kothak", "kotak", "kothakwayang", "kotakwayang", "gamelan", "simpingan"
+    ];
+
+    const VALID_GAMELAN_THUTHUK = [
+      "saron", "demung", "peking", "bonang", "bonangbarung", "bonangpenerus",
+      "kenong", "kethuk", "kempyang", "kempul", "gong", "gongageng", "gongsuwukan",
+      "gender", "gambang", "slenthem", "bedhug", "bedug"
+    ];
+
+    function evaluateQuestionDetail(q) {
+      const ans = userAnswers[q.number];
+      if (!ans) return { isPerfect: false, uraianPoints: 0 };
+
+      if (q.type === "PG") {
+        const chosenOpt = q.options.find(o => o.id === ans);
+        const ok = Boolean(chosenOpt && chosenOpt.isCorrect);
+        return { isPerfect: ok, uraianPoints: 0 };
+      }
+
+      if (q.type === "URAIAN") {
+        let subCorrectCount = 0;
+        const usedUniqueItems = new Set();
+
+        q.subFields.forEach(sf => {
+          const normUser = normalizeStr(ans[sf.key] || "");
+          if (!normUser) return;
+
+          if (sf.type === "PIRANTI_WAYANG") {
+            const matched = VALID_PIRANTI_WAYANG.find(v => normUser.includes(v));
+            if (matched && !usedUniqueItems.has(matched)) {
+              usedUniqueItems.add(matched);
+              subCorrectCount++;
+            }
+          } else if (sf.type === "GAMELAN_THUTHUK") {
+            const matched = VALID_GAMELAN_THUTHUK.find(v => normUser.includes(v));
+            if (matched && !usedUniqueItems.has(matched)) {
+              usedUniqueItems.add(matched);
+              subCorrectCount++;
+            }
+          } else {
+            if (sf.expected.some(exp => normalizeStr(exp) === normUser)) {
+              subCorrectCount++;
+            }
+          }
+        });
+
+        const totalSub = q.subFields.length;
+        const points = Math.round((subCorrectCount / totalSub) * 4);
+        return { isPerfect: subCorrectCount === totalSub, uraianPoints: points };
+      }
+
+      return { isPerfect: false, uraianPoints: 0 };
+    }
+
+    function submitExam() {
+      closeFinishModal();
+
+      let pgCorrectScore = 0;     // Maks 25
+      let uraianTotalPoints = 0;  // Maks 20
+      let totalCorrectQuestions = 0;
+      const correctNumbers = [];
+      const wrongItems = [];
+
+      sessionQuestions.forEach((q) => {
+        const evalRes = evaluateQuestionDetail(q);
+        if (q.number <= 25) {
+          if (evalRes.isPerfect) pgCorrectScore += 1;
+        } else {
+          uraianTotalPoints += evalRes.uraianPoints;
+        }
+
+        if (evalRes.isPerfect) {
+          totalCorrectQuestions++;
+          correctNumbers.push(q.number);
+        } else {
+          wrongItems.push(q);
+        }
+      });
+
+      const nilaiPG = (pgCorrectScore / 25) * 70;
+      const nilaiUraian = (uraianTotalPoints / 20) * 30;
+      const finalScore = Math.round(nilaiPG + nilaiUraian);
+      const isPassed = finalScore >= 90;
+
+      recordActivityLog("SELESAI_REMIDIAL", {
+        score: finalScore,
+        status: isPassed ? "LULUS (TARGET >= 90)" : "DURUNG LULUS (WAJIB MBALENI)",
+        correctCount: totalCorrectQuestions,
+        wrongCount: wrongItems.length,
+        correctNumbers: correctNumbers.join(", ") || "-",
+        wrongNumbers: wrongItems.map(w => w.number).join(", ") || "-"
+      });
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      const banner = document.getElementById("resultBannerCard");
+      document.getElementById("resultScoreDisplay").textContent = finalScore;
+      document.getElementById("resultCorrectCount").textContent = totalCorrectQuestions;
+      document.getElementById("resultWrongCount").textContent = wrongItems.length;
+      document.getElementById("resultAttemptCount").textContent = currentUser.attemptNumber;
+
+      if (isPassed) {
+        banner.className = "bg-white rounded-3xl shadow-2xl border-4 border-emerald-400 p-6 sm:p-8 text-center animate-bounce-in";
+        document.getElementById("resultEmoji").textContent = "🎉🏆🎓";
+        document.getElementById("resultTitle").textContent = `Sugeng, ${currentUser.name}! Kowe Lulus!`;
+        document.getElementById("resultTitle").className = "text-2xl sm:text-4xl font-display font-bold text-emerald-600 mb-2";
+        document.getElementById("resultSubtitle").textContent = "Apik tenan! Bijimu wis ngliwati target 90. Mangga undhuh sertifikat kelulusanmu ing ngisor iki!";
+        document.getElementById("resultScoreDisplay").className = "text-5xl sm:text-6xl font-display font-bold text-emerald-600";
+        document.getElementById("passedActions").classList.remove("hidden");
+        document.getElementById("failedActions").classList.add("hidden");
+      } else {
+        banner.className = "bg-white rounded-3xl shadow-2xl border-4 border-rose-400 p-6 sm:p-8 text-center animate-bounce-in";
+        document.getElementById("resultEmoji").textContent = "💪📚✨";
+        document.getElementById("resultTitle").textContent = `Tetep Semangat, ${currentUser.name}!`;
+        document.getElementById("resultTitle").className = "text-2xl sm:text-4xl font-display font-bold text-rose-600 mb-2";
+        document.getElementById("resultSubtitle").textContent = "Bijimu durung tekan target 90. Ayo wacanen pituduh ing ngisor iki banjur baleni maneh nganti lulus!";
+        document.getElementById("resultScoreDisplay").className = "text-5xl sm:text-6xl font-display font-bold text-rose-600";
+        document.getElementById("passedActions").classList.add("hidden");
+        document.getElementById("failedActions").classList.remove("hidden");
+      }
+
+      document.getElementById("correctNumbersList").innerHTML = correctNumbers.length
+        ? correctNumbers.map(n => `<span class="bg-emerald-500 text-white px-2.5 py-1 rounded-lg">No. ${n}</span>`).join("")
+        : `<span class="text-slate-400">Durung ana nomer kang bener sampurna.</span>`;
+
+      document.getElementById("wrongNumbersList").innerHTML = wrongItems.length
+        ? wrongItems.map(w => `<span class="bg-rose-500 text-white px-2.5 py-1 rounded-lg">No. ${w.number}</span>`).join("")
+        : `<span class="text-emerald-700">Sampurna! Kabeh soal dijawab bener!</span>`;
+
+      const hintsContainer = document.getElementById("hintsContainer");
+      const hintsSection = document.getElementById("hintsSection");
+      if (wrongItems.length === 0) {
+        hintsSection.classList.add("hidden");
+      } else {
+        hintsSection.classList.remove("hidden");
+        hintsContainer.innerHTML = wrongItems.map(w => `
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-rose-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">Soal No. ${w.number}</span>
+              <span class="text-xs font-bold text-amber-900">Pituduh Dandan:</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 font-semibold">${w.hint}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    function retryExam() {
+      currentUser = registerStudentAttempt(currentUser.name, currentUser.absen);
+      sessionQuestions = prepareSessionQuestions();
+      userAnswers = {};
+      currentIndex = 0;
+
+      document.getElementById("headerAttempt").textContent = `Percobaan ke-${currentUser.attemptNumber}`;
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      requestAppFullscreen();
+      recordActivityLog("MBALENI_REMIDIAL", null);
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    function downloadCertificate() {
+      const canvas = document.getElementById("certCanvas");
+      const ctx = canvas.getContext("2d");
+      const score = document.getElementById("resultScoreDisplay").textContent;
+
+      const grad = ctx.createLinearGradient(0, 0, 1200, 850);
+      grad.addColorStop(0, "#FEF3C7");
+      grad.addColorStop(0.5, "#FFFFFF");
+      grad.addColorStop(1, "#E0F2FE");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 850);
+
+      ctx.strokeStyle = "#D97706";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(32, 32, 1136, 786);
+
+      ctx.strokeStyle = "#0284C7";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(54, 54, 1092, 742);
+
+      ctx.fillStyle = "#92400E";
+      ctx.font = "bold 28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SD NEGERI MINOMARTANI 6", 600, 130);
+
+      ctx.fillStyle = "#0369A1";
+      ctx.font = "bold 54px sans-serif";
+      ctx.fillText("SERTIFIKAT KELULUSAN", 600, 205);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 24px sans-serif";
+      ctx.fillText("Kaparingaken kanthi mongkog dhumateng:", 600, 275);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 52px sans-serif";
+      ctx.fillText(currentUser.name.toUpperCase(), 600, 355);
+
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(260, 375);
+      ctx.lineTo(940, 375);
+      ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(`Nomer Absen: ${currentUser.absen}   •   ID Siswa: ${currentUser.userId}`, 600, 420);
+
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "600 25px sans-serif";
+      ctx.fillText("Sampun kasil ngrampungake gladhen intensif", 600, 490);
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillStyle = "#B45309";
+      ctx.fillText("Remidial PSAS Bahasa Jawa Kelas IV", 600, 532);
+
+      ctx.fillStyle = "#10B981";
+      ctx.beginPath();
+      ctx.roundRect(450, 565, 300, 85, 20);
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 36px sans-serif";
+      ctx.fillText(`NILAI: ${score}`, 600, 620);
+
+      const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      ctx.fillStyle = "#64748B";
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText(`Sleman, ${today} • Percobaan kaping-${currentUser.attemptNumber}`, 600, 735);
+
+      const link = document.createElement("a");
+      link.download = `Sertifikat_Remidial_BJawa_${currentUser.name.replace(/\s+/g, "_")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Sertifikat kelulusan kasil diundhuh!", "🎓");
+    }
+
+    /**
+     * LOGGING & INTEGRASI SPREADSHEET
+     */
+    function recordActivityLog(eventType, summaryData) {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "[]");
+      const entry = {
+        timestamp: new Date().toLocaleString("id-ID"),
+        userId: currentUser.userId,
+        studentName: currentUser.name,
+        studentAbsen: currentUser.absen,
+        attemptNumber: currentUser.attemptNumber,
+        eventType: eventType,
+        score: summaryData ? summaryData.score : "-",
+        status: summaryData ? summaryData.status : "SAWEG NGGARAP",
+        correctCount: summaryData ? summaryData.correctCount : "-",
+        wrongCount: summaryData ? summaryData.wrongCount : "-",
+        correctNumbers: summaryData ? summaryData.correctNumbers : "-",
+        wrongNumbers: summaryData ? summaryData.wrongNumbers : "-",
+        answersDetail: JSON.stringify(userAnswers)
+      };
+
+      logs.unshift(entry);
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+      sendEntryToSpreadsheet(entry);
+    }
+
+    function sendEntryToSpreadsheet(entry) {
+      const sheetUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL) || DEFAULT_SPREADSHEET_URL;
+      if (!sheetUrl) return;
+      fetch(sheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      }).catch(() => {});
+    }
+
+    /**
+     * PANEL GURU / ADMIN: AKTIFKAN KLIK KANAN & COPAS KODE GAMBAR UNTUK CHATGPT
+     */
+    function openAdminPanel() {
+      isAdminPanelOpen = true;
+      document.body.classList.remove("student-protected");
+      document.getElementById("adminModal").classList.remove("hidden");
+      renderAdminImageCodes();
+      renderAdminLogsTable();
+      showToast("Panel Admin/Guru Dibuka (Klik kanan & copas saiki aktif)", "🔓");
+    }
+
+    function closeAdminPanel() {
+      isAdminPanelOpen = false;
+      document.body.classList.add("student-protected");
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function renderAdminImageCodes() {
+      const container = document.getElementById("adminImageCodesContainer");
+      if (!container) return;
+
+      const imageQuestions = QUESTIONS_BANK.filter(q => q.imageFile);
+      container.innerHTML = imageQuestions.map(q => {
+        const svgCode = getFallbackSvgForQuestion(q.number).trim();
+        const escapedSvg = svgCode.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+          <div class="bg-white border-2 border-amber-200 rounded-xl p-3.5 shadow-sm flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="bg-amber-600 text-white text-xs font-extrabold px-2 py-0.5 rounded">Soal No. ${q.number}</span>
+                <code class="text-[11px] bg-slate-100 text-sky-800 px-2 py-0.5 rounded font-bold">${q.imageFile}</code>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold mb-1.5"><strong>Prompt ChatGPT:</strong> ${q.promptChatGPT || ""}</p>
+              <div class="text-[11px] font-bold text-slate-500 mb-1">Kode Gambar SVG (bisa diklik kanan / disalin):</div>
+              <textarea readonly rows="4" class="w-full p-2 text-[11px] font-mono bg-slate-900 text-emerald-300 rounded-lg border border-slate-700">${escapedSvg}</textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="copyTextToClipboard(${q.number}, 'prompt')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-1.5 px-2.5 rounded-lg cursor-pointer">
+                📋 Salin Prompt ChatGPT
+              </button>
+              <button type="button" onclick="copyTextToClipboard(${q.number}, 'svg')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-1.5 px-2.5 rounded-lg cursor-pointer">
+                📋 Salin Kode SVG
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyTextToClipboard(qNum, mode) {
+      const q = QUESTIONS_BANK.find(item => item.number === qNum);
+      if (!q) return;
+      const textToCopy = mode === "prompt"
+        ? `Buatkan gambar ilustrasi untuk soal Bahasa Jawa SD kelas 4 dengan nama file "${q.imageFile}": ${q.promptChatGPT}`
+        : getFallbackSvgForQuestion(q.number).trim();
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      showToast(mode === "prompt" ? `Prompt Soal No. ${qNum} disalin!` : `Kode SVG Soal No. ${qNum} disalin!`, "📋");
+    }
+
+    function copyAllImageCodes() {
+      const imageQuestions = QUESTIONS_BANK.filter(q => q.imageFile);
+      const bundle = imageQuestions.map(q => {
+        return `=== SOAL NO. ${q.number} | FILE: ${q.imageFile} ===\nPROMPT CHATGPT:\n${q.promptChatGPT}\n\nKODE SVG:\n${getFallbackSvgForQuestion(q.number).trim()}\n`;
+      }).join("\n----------------------------------------\n\n");
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = bundle;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      showToast("Kabeh kode gambar & prompt ChatGPT kasil disalin!", "📋");
+    }
+
+    function saveSpreadsheetUrl() {
+      const url = document.getElementById("spreadsheetUrlInput").value.trim() || DEFAULT_SPREADSHEET_URL;
+      localStorage.setItem(STORAGE_KEY_SHEET_URL, url);
+      document.getElementById("spreadsheetUrlInput").value = url;
+      updateSheetStatusBadge(url);
+      showToast("URL Spreadsheet kasil disimpen!", "✅");
+    }
+
+    function updateSheetStatusBadge(url) {
+      const badge = document.getElementById("sheetStatusBadge");
+      if (url) {
+        badge.textContent = "Terhubung ke Spreadsheet";
+        badge.className = "text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800";
+      } else {
+        badge.textContent = "Durung Dikonfigurasi";
+        badge.className = "text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
+      }
+    }
+
+    function showAppsScriptGuide() {
+      document.getElementById("appsScriptGuideBox").classList.toggle("hidden");
+    }
+
+    function renderAdminLogsTable() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "[]");
+      document.getElementById("adminTotalLogs").textContent = logs.length;
+      const tbody = document.getElementById("adminLogsTableBody");
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Durung ana aktivitas siswa kang dicathet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map(log => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 whitespace-nowrap text-xs">${log.timestamp}</td>
+          <td class="p-3 font-mono text-xs text-indigo-700">${log.userId}</td>
+          <td class="p-3"><strong>${log.studentName}</strong> <span class="text-xs text-slate-500">(Absen ${log.studentAbsen})</span></td>
+          <td class="p-3 text-center"><span class="bg-pink-100 text-pink-800 px-2 py-0.5 rounded-full text-xs">Ke-${log.attemptNumber}</span></td>
+          <td class="p-3 text-xs font-extrabold">${log.eventType}</td>
+          <td class="p-3 font-display font-bold text-base text-sky-700">${log.score}</td>
+          <td class="p-3 text-xs">${log.status}</td>
+          <td class="p-3 text-xs">
+            <div class="text-emerald-700">Bener (${log.correctCount}): ${log.correctNumbers}</div>
+            <div class="text-rose-600">Salah (${log.wrongCount}): ${log.wrongNumbers}</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function syncAllPendingLogs() {
+      const sheetUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL) || DEFAULT_SPREADSHEET_URL;
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "[]");
+      logs.forEach(entry => sendEntryToSpreadsheet(entry));
+      showToast(`Ngirim ${logs.length} log aktivitas menyang Spreadsheet...`, "☁️");
+    }
+
+    function exportLogsToCSV() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "[]");
+      if (logs.length === 0) {
+        showToast("Durung ana data kanggo diundhuh.", "ℹ️");
+        return;
+      }
+      const headers = ["Timestamp", "ID_Pengguna", "Nama_Siswa", "No_Absen", "Percobaan_Ke", "Aktivitas", "Nilai", "Status", "Jumlah_Benar", "Jumlah_Salah", "Nomor_Benar", "Nomor_Salah"];
+      const rows = logs.map(l => [
+        `"${l.timestamp}"`, `"${l.userId}"`, `"${l.studentName}"`, `"${l.studentAbsen}"`,
+        l.attemptNumber, `"${l.eventType}"`, l.score, `"${l.status}"`,
+        l.correctCount, l.wrongCount, `"${l.correctNumbers}"`, `"${l.wrongNumbers}"`
+      ].join(","));
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `Monitoring_Remidial_BJawa_SDNM6_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function clearAdminLogs() {
+      localStorage.removeItem(STORAGE_KEY_LOGS);
+      localStorage.removeItem(STORAGE_KEY_USERS);
+      renderAdminLogsTable();
+      showToast("Log lokal kasil diresiki.", "🗑️");
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = "💡") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").textContent = message;
+      document.getElementById("toastIcon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3600);
+    }
+  </script>
+</body>
+</html>
